@@ -1,0 +1,3766 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kae's iPhone 18 Pro Max — 2026 Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Silkscreen:wght@400;700&display=swap');
+
+    :root {
+      --sf-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      --dot-font: "Silkscreen", monospace;
+      --phone-bg: #16171a;
+      --surface: #1f2024;
+      --surface-2: #2a2c32;
+      --text-primary: #f5f5f7;
+      --text-secondary: #9a9da6;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --accent-blue: #0a84ff;
+      --glass-bg: rgba(28, 29, 34, 0.72);
+    }
+
+    .theme-light {
+      --phone-bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text-primary: #111113;
+      --text-secondary: #6e6e73;
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+    }
+
+    .theme-gray {
+      --phone-bg: #26282c;
+      --surface: #32353b;
+      --surface-2: #3f434a;
+      --text-primary: #f4f5f7;
+      --text-secondary: #b5b9c2;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --glass-bg: rgba(45, 48, 54, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: var(--sf-font);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 20%, #2b2d33 0%, #121316 55%, #090a0c 100%);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--text-primary);
+    }
+
+    /* Hide scrollbars cleanly while keeping scroll functional */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Titanium iPhone 18 Pro Max Outer Hardware Shell */
+    .iphone-chassis {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-width: 430px;
+      max-height: 920px;
+      background: linear-gradient(145deg, #52555c 0%, #2a2c30 25%, #1d1e22 50%, #3c3f46 80%, #636770 100%);
+      border-radius: 56px;
+      padding: 11px;
+      box-shadow:
+        0 35px 90px rgba(0, 0, 0, 0.78),
+        inset 0 0 2px 1.5px rgba(255, 255, 255, 0.25),
+        inset 0 0 12px rgba(0, 0, 0, 0.8);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (max-width: 460px) {
+      .iphone-chassis {
+        max-width: 100vw;
+        max-height: 100dvh;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .iphone-screen {
+        border-radius: 0 !important;
+      }
+      .hw-btn { display: none !important; }
+    }
+
+    /* Hardware Side Buttons */
+    .hw-btn {
+      position: absolute;
+      background: linear-gradient(90deg, #4b4e54, #2b2d31);
+      border-radius: 3px;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .hw-action { left: -3px; top: 135px; width: 3px; height: 32px; }
+    .hw-vol-up { left: -3px; top: 188px; width: 3px; height: 58px; }
+    .hw-vol-dn { left: -3px; top: 260px; width: 3px; height: 58px; }
+    .hw-power { right: -3px; top: 205px; width: 3px; height: 84px; }
+
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 46px;
+      overflow: hidden;
+      background-color: var(--phone-bg);
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Wallpaper Layer */
+    .wallpaper-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      z-index: 0;
+    }
+
+    /* Dynamic Island */
+    .dynamic-island {
+      background: #000000;
+      border-radius: 24px;
+      transition: all 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      z-index: 60;
+    }
+
+    /* App Open / Close Animation */
+    .app-window {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: var(--phone-bg);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      transform-origin: center center;
+      animation: appZoomIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    }
+
+    @keyframes appZoomIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(24px); border-radius: 44px; }
+      100% { opacity: 1; transform: scale(1) translateY(0); border-radius: 0; }
+    }
+
+    /* App Icon Aesthetic (Dark Blue / PlayStore & iOS 2026 Realistic Gloss) */
+    .ios-app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .ios-app-icon:active {
+      transform: scale(0.88);
+    }
+
+    /* Instagram Story Gradient Ring */
+    .ig-story-ring {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      padding: 2.5px;
+      border-radius: 9999px;
+    }
+    .ig-story-ring-seen {
+      background: rgba(150, 150, 160, 0.38);
+      padding: 2px;
+      border-radius: 9999px;
+    }
+
+    /* WhatsApp Status Ring */
+    .wa-status-ring {
+      border: 2.5px solid #25D366;
+      padding: 2px;
+      border-radius: 9999px;
+    }
+
+    /* Dot Matrix Clock Font */
+    .dot-matrix {
+      font-family: var(--dot-font);
+      letter-spacing: -1px;
+    }
+
+    /* Equalizer Bars Animation */
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-bar {
+      width: 2.5px;
+      background: #1DB954;
+      border-radius: 2px;
+      animation: eqPulse 0.7s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Toast Notification Banner */
+    @keyframes slideDownBanner {
+      0% { transform: translateY(-110%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .ios-banner {
+      animation: slideDownBanner 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- iPhone 18 Pro Max Hardware Frame -->
+  <div class="iphone-chassis" id="iphoneChassis">
+    <!-- Physical Side Buttons (Interactive!) -->
+    <div class="hw-btn hw-action" title="Action Button: Switch AU Character POV" onclick="openCharacterSwitcher()"></div>
+    <div class="hw-btn hw-vol-up" title="Volume Up" onclick="showToast('System', 'Volume: 85%')"></div>
+    <div class="hw-btn hw-vol-dn" title="Volume Down" onclick="showToast('System', 'Volume: 65%')"></div>
+    <div class="hw-btn hw-power" title="Power / Lock Screen" onclick="toggleLockScreen()"></div>
+
+    <!-- Main Screen Viewport -->
+    <div class="iphone-screen" id="iphoneScreen">
+      <!-- Dynamic Wallpaper -->
+      <div class="wallpaper-layer" id="wallpaperLayer"></div>
+      <div class="absolute inset-0 bg-black/20 pointer-events-none z-0" id="wallpaperTint"></div>
+
+      <!-- Top Notification Banner Container -->
+      <div id="bannerContainer" class="absolute top-12 left-3 right-3 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+      <!-- iOS 2026 STATUS BAR (Matching Reference Photo 4 & 5) -->
+      <div id="statusBar" class="relative z-[70] flex items-center justify-between px-6 pt-3 pb-1.5 text-white select-none cursor-pointer" onclick="toggleControlCenter()">
+        <!-- Left Time -->
+        <div class="flex items-center gap-1.5 w-24">
+          <span id="statusTime" class="text-[15px] font-extrabold tracking-tight">08.36</span>
+          <i id="statusFocusIcon" class="fa-solid fa-moon text-[10px] opacity-80 hidden"></i>
+        </div>
+
+        <!-- Center Dynamic Island -->
+        <div id="dynamicIsland" class="dynamic-island h-[30px] w-[116px] flex items-center justify-between px-2.5 cursor-pointer" onclick="event.stopPropagation(); expandDynamicIsland()">
+          <div id="diCollapsed" class="w-full flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <img id="diAvatar" src="" class="w-4 h-4 rounded-full object-cover border border-white/20" alt="POV" />
+              <span id="diHandle" class="text-[10px] font-bold text-white/90 truncate max-w-[54px]">@kaelndra</span>
+            </div>
+            <div id="diMusicBars" class="hidden items-end gap-[2px] h-3">
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+            </div>
+            <div id="diDot" class="w-2 h-2 rounded-full bg-emerald-400"></div>
+          </div>
+          <!-- Expanded Dynamic Island View -->
+          <div id="diExpanded" class="hidden w-full py-2 px-1 flex-col gap-2 text-white">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <img id="diExpAvatar" src="" class="w-9 h-9 rounded-full object-cover border border-white/30" alt="POV" />
+                <div>
+                  <div class="text-[11px] text-white/60 font-semibold">ACTIVE AU POV</div>
+                  <div id="diExpName" class="text-[13px] font-extrabold">Kae (@kaelndra)</div>
+                </div>
+              </div>
+              <button onclick="event.stopPropagation(); openCharacterSwitcher()" class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold hover:bg-white/30">Switch</button>
+            </div>
+            <div class="flex items-center justify-between bg-white/10 rounded-xl px-2.5 py-1.5">
+              <div class="flex items-center gap-2 truncate">
+                <i class="fa-brands fa-spotify text-emerald-400 text-sm"></i>
+                <span id="diTrackName" class="text-[11px] font-bold truncate">Midnight Rain — Kae's Playlist</span>
+              </div>
+              <button onclick="event.stopPropagation(); toggleGlobalMusic()" class="text-xs px-2 py-0.5 bg-white/15 rounded-lg font-bold">
+                <i id="diPlayIcon" class="fa-solid fa-play"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Signal, Airplane/Wi-Fi, and Thick Solid Pill Battery Icon (Matching Reference Image 4) -->
+        <div class="flex items-center justify-end gap-1.5 w-24">
+          <i id="statusAirplane" class="fa-solid fa-plane text-[12px] hidden"></i>
+          <!-- Signal Bars -->
+          <div id="statusSignal" class="flex items-end gap-[1.5px] h-[11px]">
+            <span class="w-[2.5px] h-[4px] bg-current rounded-xs"></span>
+            <span class="w-[2.5px] h-[6px] bg-current rounded-xs"></span>
+            <span class="w-[2.5px] h-[8.5px] bg-current rounded-xs"></span>
+            <span class="w-[2.5px] h-[11px] bg-current rounded-xs"></span>
+          </div>
+          <!-- Wi-Fi -->
+          <i id="statusWifi" class="fa-solid fa-wifi text-[12px]"></i>
+          <!-- Thick iPhone Battery Pill with Bold Number Inside -->
+          <div class="flex items-center">
+            <div class="relative h-[14px] min-w-[26px] px-1 rounded-[4.5px] bg-current flex items-center justify-center">
+              <span id="statusBatteryText" class="text-[10px] font-black leading-none tracking-tighter text-black">97</span>
+            </div>
+            <div class="w-[2px] h-[5px] bg-current opacity-80 rounded-r-full ml-[1px]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOME SCREEN -->
+      <div id="homeScreen" class="relative z-10 flex-1 flex flex-col justify-between px-4 pt-2 pb-3 overflow-y-auto no-scrollbar">
+        <!-- Top Section: 4x2 Void/iOS Date + Calendar Widget (Matching Reference Photo 5) -->
+        <div class="flex flex-col gap-3.5">
+          <div class="w-full rounded-[26px] bg-[#141518]/85 backdrop-blur-xl border border-white/10 p-3.5 shadow-xl text-white grid grid-cols-2 gap-3">
+            <!-- Left Side: Red Dot-Matrix Day + Month/Weekday + AU Events -->
+            <div class="flex flex-col justify-between">
+              <div>
+                <div id="widgetDotDay" class="dot-matrix text-[34px] leading-none font-bold text-[#ff453a]">14</div>
+                <div id="widgetMonth" class="text-[12px] font-extrabold tracking-wider uppercase mt-1 text-white/95">DECEMBER</div>
+                <div id="widgetWeekday" class="text-[11px] font-bold tracking-wider uppercase text-[#ff453a]">MONDAY</div>
+              </div>
+              <div class="mt-2 space-y-0.5 text-[9px] font-bold text-white/80">
+                <div class="flex items-center gap-1.5 truncate"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>AU CHAPTER 14 DROP</span></div>
+                <div class="flex items-center gap-1.5 truncate"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>KAE & HAPPINESS MEET</span></div>
+              </div>
+            </div>
+            <!-- Right Side: Mini Calendar Grid -->
+            <div class="flex flex-col justify-center">
+              <div class="grid grid-cols-7 text-center text-[9px] font-extrabold text-white/50 mb-1">
+                <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+              </div>
+              <div id="widgetCalendarGrid" class="grid grid-cols-7 gap-y-1 text-center text-[10px] font-bold text-white/90"></div>
+            </div>
+          </div>
+
+          <!-- App Grid Row 1 (4 Apps) -->
+          <div class="grid grid-cols-4 gap-y-3 gap-x-2 place-items-center">
+            <!-- Fitness / Health -->
+            <div class="flex flex-col items-center gap-1" onclick="openApp('health')">
+              <div class="ios-app-icon bg-[#14161b]">
+                <svg viewBox="0 0 40 40" class="w-9 h-9">
+                  <circle cx="20" cy="20" r="14" fill="none" stroke="#ff2d55" stroke-width="3.2"/>
+                  <circle cx="20" cy="20" r="10" fill="none" stroke="#a4ff00" stroke-width="3.2"/>
+                  <circle cx="20" cy="20" r="6" fill="none" stroke="#00f5ea" stroke-width="3.2"/>
+                </svg>
+              </div>
+              <span class="text-[11px] font-semibold text-white drop-shadow">Health</span>
+            </div>
+
+            <!-- Gallery / Photos -->
+            <div class="flex flex-col items-center gap-1" onclick="openApp('photos')">
+              <div class="ios-app-icon bg-[#181b22]">
+                <svg viewBox="0 0 40 40" class="w-9 h-9">
+                  <ellipse cx="20" cy="11" rx="3.5" ry="6.5" fill="#ff9500"/>
+                  <ellipse cx="26.5" cy="13.5" rx="3.5" ry="6.5" transform="rotate(45 26.5 13.5)" fill="#ffcc00"/>
+                  <ellipse cx="29" cy="20" rx="3.5" ry="6.5" transform="rotate(90 29 20)" fill="#34c759"/>
+                  <ellipse cx="26.5" cy="26.5" rx="3.5" ry="6.5" transform="rotate(135 26.5 26.5)" fill="#00c7be"/>
+                  <ellipse cx="20" cy="29" rx="3.5" ry="6.5" fill="#007aff"/>
+                  <ellipse cx="13.5" cy="26.5" rx="3.5" ry="6.5" transform="rotate(45 13.5 26.5)" fill="#5856d6"/>
+                  <ellipse cx="11" cy="20" rx="3.5" ry="6.5" transform="rotate(90 11 20)" fill="#af52de"/>
+                  <ellipse cx="13.5" cy="13.5" rx="3.5" ry="6.5" transform="rotate(135 13.5 13.5)" fill="#ff2d55"/>
+                </svg>
+              </div>
+              <span class="text-[11px] font-semibold text-white drop-shadow">Photos</span>
+            </div>
+
+            <!-- Camera -->
+            <div class="flex flex-col items-center gap-1" onclick="openApp('camera')">
+              <div class="ios-app-icon bg-gradient-to-b from-[#2b303a] to-[#17191f]">
+                <i class="fa-solid fa-camera text-white text-2xl"></i>
+              </div>
+              <span class="text-[11px] font-semibold text-white drop-shadow">Camera</span>
+            </div>
+
+            <!-- Maps -->
+            <div class="flex flex-col items-center gap-1" onclick="openApp('maps')">
+              <div class="ios-app-icon bg-[#182232]">
+                <svg viewBox="0 0 40 40" class="w-11 h-11">
+                  <rect width="40" height="40" fill="#1e293b"/>
+                  <path d="M0 28 L40 12" stroke="#38bdf8" stroke-width="5"/>
+                  <path d="M14 0 L26 40" stroke="#4ade80" stroke-width="4"/>
+                  <circle cx="20" cy="20" r="8" fill="#0a84ff" stroke="#fff" stroke-width="2"/>
+                  <polygon points="20,14 23,23 20,21 17,23" fill="#fff"/>
+                </svg>
+              </div>
+              <span class="text-[11px] font-semibold text-white drop-shadow">Maps</span>
+            </div>
+          </div>
+
+          <!-- App Grid Row 2 (4 Apps) -->
+          <div class="grid grid-cols-4 gap-y-3 gap-x-2 place-items-center">
+            <!-- BRImo -->
+            <div class="flex flex-col items-center gap-1" onclick="openApp('brimo')">
+              <div class="ios-app-icon bg-gradient-to-br from-[#00529C] to-[#003366]">
+                <div class="flex flex-col items-center leading-none">
+                  <span class="text-[13px] font-black tracking-tight text-white">BRI<span class="text-[#F37021]">mo</span></span>
+                  <span class="text-[7px] font-bold text-sky-200 mt-0.5">2026</span>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold text-white drop-shadow">BRImo</span>
+            </div>
+
+            <!-- Apple Wallet -->
+            <div class="flex flex-col items-center gap-1" onclick="openApp('wallet')">
+              <div class="ios-app-icon bg-[#181a20] p-2">
+                <div class="w-full h-full rounded-lg bg-[#242731] overflow-hidden flex flex-col">
+                  <div class="h-2 bg-[#0a84ff]"></div>
+                  <div class="h-2 bg-[#ff9f0a]"></div>
+                  <div class="h-2 bg-[#30d158]"></div>
+                  <div class="h-2 bg-[#ff453a]"></div>
+                  <div class="flex-1 bg-[#1c1c1e]"></div>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold text-white drop-shadow">Wallet</span>
+            </div>
+
+            <!-- Contacts / Phone POV -->
+            <div class="flex flex-col items-center gap-1" onclick="openApp('contacts')">
+              <div class="ios-app-icon bg-gradient-to-b from-[#232a38] to-[#141821]">
+                <i class="fa-solid fa-address-book text-sky-400 text-2xl"></i>
+              </div>
+              <span class="text-[11px] font-semibold text-white drop-shadow">Contacts</span>
+            </div>
+
+            <!-- Settings -->
+            <div class="flex flex-col items-center gap-1" onclick="openApp('settings')">
+              <div class="ios-app-icon bg-gradient-to-b from-[#3a3d45] to-[#1e2025]">
+                <i class="fa-solid fa-gear text-zinc-200 text-2xl"></i>
+              </div>
+              <span class="text-[11px] font-semibold text-white drop-shadow">Settings</span>
+            </div>
+          </div>
+
+          <!-- Middle Section (Matching Reference Photo 5): Left 2x2 (1:1 Square) Editable Notes Widget + Right 2x2 App Grid -->
+          <div class="grid grid-cols-2 gap-3 items-start">
+            <!-- 1:1 Square Editable Notes Widget -->
+            <div class="flex flex-col items-center">
+              <div class="w-full aspect-square rounded-[24px] bg-[#16171b]/88 backdrop-blur-xl border border-white/12 overflow-hidden flex flex-col shadow-xl">
+                <!-- Yellow iOS Notes Top Header -->
+                <div class="bg-gradient-to-r from-[#f5b800] to-[#e09f00] px-3 py-1.5 flex items-center justify-between text-black">
+                  <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-note-sticky text-[11px]"></i>
+                    <span class="text-[11px] font-extrabold tracking-tight">Kae's Notes</span>
+                  </div>
+                  <button onclick="openApp('notes')" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-black/15 hover:bg-black/25">All</button>
+                </div>
+                <!-- Inline Editable Textarea -->
+                <textarea
+                  id="homeNotesWidgetInput"
+                  oninput="syncHomeNoteWidget(this.value)"
+                  placeholder="Tulis catatan AU Kae di sini..."
+                  class="flex-1 w-full bg-transparent text-white/95 text-[11.5px] leading-snug font-medium p-2.5 resize-none focus:outline-none placeholder:text-white/40"
+                ></textarea>
+              </div>
+              <span class="text-[11px] font-semibold text-white drop-shadow mt-1">Notes</span>
+            </div>
+
+            <!-- Right 2x2 App Cluster: YouTube, Instagram, Spotify, More/Folder -->
+            <div class="grid grid-cols-2 gap-y-3 gap-x-2 place-items-center pt-0.5">
+              <!-- YouTube / Reels -->
+              <div class="flex flex-col items-center gap-1" onclick="openApp('calculator')">
+                <div class="ios-app-icon bg-[#181a20]">
+                  <i class="fa-solid fa-calculator text-amber-400 text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-white drop-shadow">Calc</span>
+              </div>
+
+              <!-- INSTAGRAM AU 2026 -->
+              <div class="flex flex-col items-center gap-1 relative" onclick="openApp('instagram')">
+                <div class="ios-app-icon" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
+                  <i class="fa-brands fa-instagram text-white text-[34px]"></i>
+                </div>
+                <span id="igHomeBadge" class="absolute -top-1.5 right-0.5 min-w-[20px] h-[20px] px-1 rounded-full bg-[#ff3b30] text-white text-[11px] font-extrabold flex items-center justify-center shadow">4</span>
+                <span class="text-[11px] font-semibold text-white drop-shadow">Instagram</span>
+              </div>
+
+              <!-- Spotify / Music -->
+              <div class="flex flex-col items-center gap-1" onclick="openApp('music')">
+                <div class="ios-app-icon bg-[#121518]">
+                  <i class="fa-brands fa-spotify text-[#1DB954] text-[34px]"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-white drop-shadow">Spotify</span>
+              </div>
+
+              <!-- App Library / Extra Apps -->
+              <div class="flex flex-col items-center gap-1" onclick="openApp('extras')">
+                <div class="ios-app-icon bg-[#191d26]/90 border border-white/15 p-1.5 grid grid-cols-2 gap-1">
+                  <div class="bg-sky-500 rounded-[4px] flex items-center justify-center"><i class="fa-solid fa-cloud-sun text-[9px] text-white"></i></div>
+                  <div class="bg-orange-500 rounded-[4px] flex items-center justify-center"><i class="fa-solid fa-clock text-[9px] text-white"></i></div>
+                  <div class="bg-blue-600 rounded-[4px] flex items-center justify-center"><i class="fa-solid fa-folder text-[9px] text-white"></i></div>
+                  <div class="bg-rose-500 rounded-[4px] flex items-center justify-center"><i class="fa-solid fa-microphone text-[9px] text-white"></i></div>
+                </div>
+                <span class="text-[11px] font-semibold text-white drop-shadow">Utilities</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Search Pill + Frosted Dock (Matching Reference Photo 5) -->
+        <div class="flex flex-col items-center gap-3 mt-2">
+          <!-- Search Pill -->
+          <button onclick="openApp('safari')" class="px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold flex items-center gap-1.5 shadow">
+            <i class="fa-solid fa-magnifying-glass text-[10px]"></i>
+            <span>Search</span>
+          </button>
+
+          <!-- Frosted Glass Dock -->
+          <div class="w-full rounded-[30px] bg-white/20 backdrop-blur-2xl border border-white/20 px-3 py-2.5 grid grid-cols-4 gap-2 place-items-center shadow-2xl">
+            <!-- Phone -->
+            <div class="ios-app-icon bg-gradient-to-b from-[#34c759] to-[#248a3d]" onclick="openApp('phone')">
+              <i class="fa-solid fa-phone text-white text-2xl"></i>
+            </div>
+            <!-- Messages -->
+            <div class="ios-app-icon bg-gradient-to-b from-[#30d158] to-[#1f9d3f]" onclick="openApp('messages')">
+              <i class="fa-solid fa-comment text-white text-2xl"></i>
+            </div>
+            <!-- WHATSAPP 2026 -->
+            <div class="relative" onclick="openApp('whatsapp')">
+              <div class="ios-app-icon bg-gradient-to-b from-[#25D366] to-[#128C7E]">
+                <i class="fa-brands fa-whatsapp text-white text-[34px]"></i>
+              </div>
+              <span id="waHomeBadge" class="absolute -top-1.5 -right-1 min-w-[22px] h-[20px] px-1 rounded-full bg-[#ff3b30] text-white text-[10px] font-extrabold flex items-center justify-center shadow">395</span>
+            </div>
+            <!-- Safari -->
+            <div class="ios-app-icon bg-gradient-to-b from-[#29b6f6] to-[#0277bd]" onclick="openApp('safari')">
+              <i class="fa-regular fa-compass text-white text-[32px]"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTROL CENTER OVERLAY -->
+      <div id="controlCenter" class="hidden absolute inset-0 z-[80] bg-black/55 backdrop-blur-2xl p-5 pt-14 flex-col justify-between text-white" onclick="toggleControlCenter()">
+        <div class="space-y-4" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-white/70">iOS 2026 Control Center</span>
+            <button onclick="toggleControlCenter()" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <!-- Connectivity & Active POV -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-3xl bg-white/12 p-3.5 grid grid-cols-2 gap-2.5">
+              <button id="ccAirplaneBtn" onclick="toggleAirplane()" class="aspect-square rounded-full bg-white/15 flex items-center justify-center text-lg transition"><i class="fa-solid fa-plane"></i></button>
+              <button id="ccWifiBtn" onclick="toggleWifi()" class="aspect-square rounded-full bg-[#0a84ff] flex items-center justify-center text-lg transition"><i class="fa-solid fa-wifi"></i></button>
+              <button onclick="showToast('Bluetooth', 'AirPods Pro Max Connected')" class="aspect-square rounded-full bg-[#0a84ff] flex items-center justify-center text-lg"><i class="fa-brands fa-bluetooth-b"></i></button>
+              <button onclick="openCharacterSwitcher(); toggleControlCenter();" class="aspect-square rounded-full bg-purple-600 flex items-center justify-center text-sm font-black" title="Switch POV">POV</button>
+            </div>
+
+            <!-- Music Mini Card -->
+            <div class="rounded-3xl bg-white/12 p-3.5 flex flex-col justify-between">
+              <div class="flex items-center gap-2">
+                <i class="fa-brands fa-spotify text-[#1DB954] text-lg"></i>
+                <span class="text-[11px] font-bold text-white/70">Now Playing</span>
+              </div>
+              <div id="ccTrackTitle" class="text-xs font-extrabold truncate">Midnight Rain — Kae</div>
+              <div class="flex items-center justify-around pt-1">
+                <button onclick="prevTrack()" class="text-sm opacity-80 hover:opacity-100"><i class="fa-solid fa-backward"></i></button>
+                <button onclick="toggleGlobalMusic()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i id="ccPlayIcon" class="fa-solid fa-play text-xs"></i></button>
+                <button onclick="nextTrack()" class="text-sm opacity-80 hover:opacity-100"><i class="fa-solid fa-forward"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Theme & Appearance Mode Switcher (Dark, Elegant Gray, Light) -->
+          <div class="rounded-3xl bg-white/12 p-4 space-y-2.5">
+            <div class="text-xs font-extrabold text-white/80">Appearance & Titanium Mode</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setPhoneTheme('dark')" class="py-2.5 rounded-2xl bg-black/60 border border-white/20 text-xs font-bold">Dark</button>
+              <button onclick="setPhoneTheme('gray')" class="py-2.5 rounded-2xl bg-zinc-600/80 border border-white/20 text-xs font-bold">Elegant Gray</button>
+              <button onclick="setPhoneTheme('light')" class="py-2.5 rounded-2xl bg-white text-black text-xs font-bold">Light</button>
+            </div>
+          </div>
+
+          <!-- Brightness Slider -->
+          <div class="rounded-3xl bg-white/12 p-4 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span><i class="fa-solid fa-sun mr-1.5"></i>Display Brightness</span>
+              <span id="brightnessLabel">100%</span>
+            </div>
+            <input type="range" min="35" max="100" value="100" oninput="setBrightness(this.value)" class="w-full accent-white" />
+          </div>
+        </div>
+
+        <button onclick="toggleLockScreen(); toggleControlCenter();" class="w-full py-3 rounded-2xl bg-white/15 font-bold text-sm">
+          <i class="fa-solid fa-lock mr-2"></i>Lock Screen
+        </button>
+      </div>
+
+      <!-- LOCK SCREEN OVERLAY -->
+      <div id="lockScreen" class="hidden absolute inset-0 z-[85] bg-black/45 backdrop-blur-xl flex-col justify-between items-center py-14 px-6 text-white">
+        <div class="flex flex-col items-center mt-4">
+          <i class="fa-solid fa-lock text-sm mb-2 opacity-80"></i>
+          <div id="lockDate" class="text-sm font-bold tracking-wide opacity-90">Monday, 14 December</div>
+          <div id="lockTime" class="text-[76px] leading-none font-extrabold tracking-tight mt-1">08.36</div>
+        </div>
+
+        <!-- Lock Screen AU Notifications -->
+        <div id="lockNotifications" class="w-full space-y-2 max-h-60 overflow-y-auto no-scrollbar"></div>
+
+        <button onclick="toggleLockScreen()" class="w-full py-3.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 font-extrabold text-sm tracking-wide active:scale-95 transition">
+          Tap or Swipe Up to Unlock
+        </button>
+      </div>
+
+      <!-- ACTIVE APP CONTAINER (Renders WhatsApp, Instagram, Photos, Camera, BRImo, Settings, etc.) -->
+      <div id="appContainer" class="hidden"></div>
+
+      <!-- MODAL LAYER (Account Switcher, Story Viewer, Photo Editor, Post Creator) -->
+      <div id="modalLayer" class="hidden absolute inset-0 z-[95] bg-black/75 backdrop-blur-md flex items-center justify-center p-3"></div>
+
+      <!-- Bottom iOS Home Indicator Bar -->
+      <div id="homeIndicatorZone" class="relative z-[75] h-5 w-full flex items-center justify-center cursor-pointer" onclick="closeApp()">
+        <div class="w-32 h-1.5 rounded-full bg-white/80 shadow"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   KAE'S IPHONE 18 PRO MAX — 2026 EDITION
+   Complete AU & Roleplay Operating System Engine (IndexedDB + LocalStorage)
+   ============================================================================ */
+
+const DB_NAME = 'KaeIphone18ProMax2026_DB';
+const DB_VERSION = 1;
+let dbInstance = null;
+
+// SVG Avatar Generator (Clean, high-contrast vector avatars so no external URLs fail)
+function makeAvatar(bg, fg, label) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${fg}"/></linearGradient></defs>
+    <rect width="160" height="160" fill="url(#g)"/>
+    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-weight="800" font-size="56">${label}</text>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+// Aesthetic Bicycle Courtyard Wallpaper SVG (Matching Reference Photo 2!)
+const BICYCLE_WALLPAPER = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="860" viewBox="0 0 430 860">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f1ee"/>
+      <stop offset="60%" stop-color="#e8e2de"/>
+      <stop offset="100%" stop-color="#d5ccc7"/>
+    </linearGradient>
+  </defs>
+  <rect width="430" height="860" fill="url(#wall)"/>
+  <!-- Pastel Blue Wooden Door & Window Shutters -->
+  <rect x="235" y="120" width="155" height="440" rx="6" fill="#b8d4e3" stroke="#9ab8c9" stroke-width="4"/>
+  <rect x="255" y="145" width="115" height="170" fill="#d9ebf4" stroke="#8aa9ba" stroke-width="3"/>
+  <line x1="312" y1="145" x2="312" y2="315" stroke="#8aa9ba" stroke-width="3"/>
+  <line x1="255" y1="230" x2="370" y2="230" stroke="#8aa9ba" stroke-width="3"/>
+  <!-- Horizontal Siding Lines -->
+  <g stroke="#dcd4cf" stroke-width="2">
+    <line x1="0" y1="180" x2="235" y2="180"/><line x1="0" y1="230" x2="235" y2="230"/>
+    <line x1="0" y1="280" x2="235" y2="280"/><line x1="0" y1="330" x2="235" y2="330"/>
+    <line x1="0" y1="380" x2="235" y2="380"/><line x1="0" y1="430" x2="235" y2="430"/>
+  </g>
+  <!-- Vintage Pastel Pink Bicycle -->
+  <g transform="translate(45, 455)">
+    <circle cx="75" cy="165" r="58" fill="none" stroke="#4a4448" stroke-width="7"/>
+    <circle cx="75" cy="165" r="52" fill="none" stroke="#d9cfd3" stroke-width="2"/>
+    <circle cx="265" cy="165" r="58" fill="none" stroke="#4a4448" stroke-width="7"/>
+    <circle cx="265" cy="165" r="52" fill="none" stroke="#d9cfd3" stroke-width="2"/>
+    <!-- Pink Frame -->
+    <path d="M75 165 L155 165 L215 95 L125 95 Z" fill="none" stroke="#f2a6b8" stroke-width="9" stroke-linejoin="round"/>
+    <line x1="125" y1="95" x2="155" y2="165" stroke="#f2a6b8" stroke-width="8"/>
+    <line x1="215" y1="95" x2="265" y2="165" stroke="#f2a6b8" stroke-width="8"/>
+    <!-- Wicker Basket -->
+    <polygon points="225,52 288,52 280,102 232,102" fill="#d2b48c" stroke="#a68966" stroke-width="3"/>
+    <!-- Seat -->
+    <ellipse cx="118" cy="76" rx="22" ry="7" fill="#c98e7c"/>
+  </g>
+</svg>`);
+
+// Default Titanium Gray & Blue Aesthetic Home Wallpaper
+const DEFAULT_HOME_WALLPAPER = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="920" viewBox="0 0 430 920">
+  <defs>
+    <radialGradient id="bg1" cx="25%" cy="20%" r="75%">
+      <stop offset="0%" stop-color="#3b4254"/>
+      <stop offset="45%" stop-color="#1e222d"/>
+      <stop offset="100%" stop-color="#0f1117"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="75%" cy="62%" r="55%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#ec4899" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="430" height="920" fill="url(#bg1)"/>
+  <rect width="430" height="920" fill="url(#glow)"/>
+</svg>`);
+
+// Sample Aesthetic AU Photography Assets (SVG Art Cards for Posts & Gallery)
+function makeSceneArt(title, subtitle, c1, c2, emoji) {
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+    <defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="600" height="600" fill="url(#s)"/>
+    <circle cx="470" cy="140" r="95" fill="#ffffff" fill-opacity="0.12"/>
+    <text x="50%" y="44%" dominant-baseline="middle" text-anchor="middle" font-size="92">${emoji}</text>
+    <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-weight="800" font-size="30">${title}</text>
+    <text x="50%" y="69%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" fill-opacity="0.8" font-family="-apple-system, sans-serif" font-weight="600" font-size="18">${subtitle}</text>
+  </svg>`);
+}
+
+// Initial AU State
+const DEFAULT_STATE = {
+  settings: {
+    deviceName: "Kae's iPhone 18 Pro Max",
+    theme: 'gray', // 'dark' | 'gray' | 'light'
+    batteryLevel: 97,
+    customTime: '08.36',
+    useLiveTime: false,
+    airplaneMode: false,
+    wifiEnabled: true,
+    homeWallpaper: DEFAULT_HOME_WALLPAPER,
+    waWallpaper: BICYCLE_WALLPAPER,
+    activeCharacterId: 'char_kae',
+    homeNoteText: "AU Timeline — Chap 14:\n• Jangan lupa balas chat happiness♡\n• Post foto senja nanti jam 5\n• Rahasia Aurel jangan bocor."
+  },
+  characters: [
+    {
+      id: 'char_kae',
+      username: 'kaelndra',
+      fullName: 'Kae',
+      waName: 'Kae',
+      phone: '+62 812-9026-1801',
+      bio: '2026 archives.\nquiet mind, loud thoughts.',
+      avatar: makeAvatar('#334155', '#0f172a', 'K'),
+      followers: 14820,
+      following: 312,
+      verified: true,
+      musicTitle: 'Midnight Rain — Kae',
+      lastSeen: 'online'
+    },
+    {
+      id: 'char_happiness',
+      username: 'happiness.archive',
+      fullName: 'happiness♡',
+      waName: 'happiness♡',
+      phone: '+62 813-7741-0922',
+      bio: 'soft days & late night talks ♡',
+      avatar: makeAvatar('#f472b6', '#be185d', '♡'),
+      followers: 8420,
+      following: 289,
+      verified: false,
+      musicTitle: 'Glue Song — beabadoobee',
+      lastSeen: 'online'
+    },
+    {
+      id: 'char_ameliaa',
+      username: 'ameliaa',
+      fullName: 'Amelia Putri',
+      waName: 'Emeliaaa😌😩',
+      phone: '+62 857-1102-4488',
+      bio: 'living in the moment ✨',
+      avatar: makeAvatar('#6366f1', '#312e81', 'A'),
+      followers: 5210,
+      following: 410,
+      verified: false,
+      musicTitle: 'Snooze — SZA',
+      lastSeen: 'last seen today at 08.15'
+    },
+    {
+      id: 'char_nathaniel',
+      username: 'nathaniel',
+      fullName: 'Nathaniel R.',
+      waName: 'Nathaniel',
+      phone: '+62 811-8890-2211',
+      bio: 'architecture & midnight drives.',
+      avatar: makeAvatar('#0284c7', '#1e3a8a', 'N'),
+      followers: 9340,
+      following: 198,
+      verified: true,
+      musicTitle: 'After Hours — The Weeknd',
+      lastSeen: 'last seen yesterday'
+    },
+    {
+      id: 'char_rachel',
+      username: 'rachel_',
+      fullName: 'Rachel',
+      waName: 'Rachel',
+      phone: '+62 821-3349-7710',
+      bio: 'matcha enthusiast 🍵',
+      avatar: makeAvatar('#10b981', '#065f46', 'R'),
+      followers: 4190,
+      following: 350,
+      verified: false,
+      musicTitle: 'Paris in the Rain — Lauv',
+      lastSeen: 'online'
+    },
+    {
+      id: 'char_carloss',
+      username: 'carloss',
+      fullName: 'Carlos',
+      waName: 'Carlos',
+      phone: '+62 819-4410-9900',
+      bio: '24/7 studio.',
+      avatar: makeAvatar('#f59e0b', '#92400e', 'C'),
+      followers: 6120,
+      following: 275,
+      verified: false,
+      musicTitle: 'Nights — Frank Ocean',
+      lastSeen: 'last seen 10m ago'
+    },
+    {
+      id: 'char_alvinaa',
+      username: 'alvinaa',
+      fullName: 'Alvina',
+      waName: 'Alvina',
+      phone: '+62 878-5512-3098',
+      bio: 'art & cinema 🎞️',
+      avatar: makeAvatar('#ec4899', '#831843', 'AL'),
+      followers: 7310,
+      following: 301,
+      verified: false,
+      musicTitle: 'Sunsetz — Cigarettes After Sex',
+      lastSeen: 'online'
+    },
+    {
+      id: 'char_jessica',
+      username: 'jessica',
+      fullName: 'Jessica M.',
+      waName: 'Jessica',
+      phone: '+62 812-6678-1120',
+      bio: 'polaroids & coffee ☕',
+      avatar: makeAvatar('#8b5cf6', '#4c1d95', 'J'),
+      followers: 3890,
+      following: 412,
+      verified: false,
+      musicTitle: 'telepatía — Kali Uchis',
+      lastSeen: 'last seen today at 07.50'
+    }
+  ],
+  follows: [
+    { followerId: 'char_happiness', followingId: 'char_kae' },
+    { followerId: 'char_kae', followingId: 'char_happiness' },
+    { followerId: 'char_ameliaa', followingId: 'char_kae' },
+    { followerId: 'char_nathaniel', followingId: 'char_kae' },
+    { followerId: 'char_rachel', followingId: 'char_kae' }
+  ],
+  igPosts: [
+    {
+      id: 'post_1',
+      authorId: 'char_kae',
+      images: [makeSceneArt('GOLDEN HOUR', 'Menikmati tenangnya sore ini.', '#f97316', '#4c1d95', '🌅')],
+      mediaType: 'image',
+      caption: 'Menikmati tenangnya sore ini. Semuanya akan baik-baik saja.',
+      location: 'Senja Pier, Jakarta',
+      taggedUsernames: ['happiness.archive'],
+      likes: 240,
+      likedByIds: ['char_happiness', 'char_ameliaa', 'char_nathaniel', 'char_rachel', 'char_carloss', 'char_alvinaa', 'char_jessica'],
+      comments: [
+        { id: 'c1', authorId: 'char_happiness', text: 'Senjanya indah sekali, tenang banget vibes-nya 🤍', time: '5m', replies: [] },
+        { id: 'c2', authorId: 'char_ameliaa', text: 'Aamiin, semoga selalu ada hal baik yang datang.', time: '3m', replies: [] },
+        { id: 'c3', authorId: 'char_nathaniel', text: 'View-nya bagus banget bro.', time: '1m', replies: [] }
+      ],
+      createdAt: Date.now() - 720000,
+      autoSim: {
+        active: false,
+        targetLikes: 240,
+        speed: 'realistic',
+        maxLikers: 240,
+        autoCommentOn: true,
+        targetComments: 5,
+        elapsedMinutes: 12
+      }
+    }
+  ],
+  igStories: [
+    {
+      id: 'story_1',
+      authorId: 'char_happiness',
+      media: makeSceneArt('LATE NIGHT', 'overthinking again...', '#1e1b4b', '#831843', '🌙'),
+      textOverlay: 'cape banget hari ini tbh',
+      music: 'Glue Song — beabadoobee',
+      location: 'South Jakarta',
+      createdAt: Date.now() - 3600000,
+      viewers: ['char_kae', 'char_ameliaa']
+    },
+    {
+      id: 'story_2',
+      authorId: 'char_kae',
+      media: makeSceneArt('2026 EDITION', 'chapter 14 begins.', '#1f2937', '#0f172a', '🖤'),
+      textOverlay: 'quiet nights.',
+      music: 'Midnight Rain — Kae',
+      location: 'Studio 18',
+      createdAt: Date.now() - 1800000,
+      viewers: ['char_happiness', 'char_nathaniel', 'char_rachel']
+    }
+  ],
+  igHighlights: [
+    {
+      id: 'hl_1',
+      ownerId: 'char_kae',
+      title: '2026 ♡',
+      cover: makeSceneArt('2026', 'memories', '#334155', '#0f172a', '✨'),
+      storyIds: ['story_2']
+    }
+  ],
+  igNotifications: [
+    { id: 'n1', actorId: 'char_ameliaa', targetId: 'char_kae', type: 'like', text: 'menyukai postingan Anda.', timeLabel: 'Baru saja', postId: 'post_1' },
+    { id: 'n2', actorId: 'char_rachel', targetId: 'char_kae', type: 'like', text: 'memberikan Like.', timeLabel: '1 menit yang lalu', postId: 'post_1' },
+    { id: 'n3', actorId: 'char_nathaniel', targetId: 'char_kae', type: 'comment', text: 'mengomentari postingan Anda: "View-nya bagus banget bro."', timeLabel: '5 menit yang lalu', postId: 'post_1' },
+    { id: 'n4', actorId: 'char_carloss', targetId: 'char_kae', type: 'follow', text: 'mulai mengikuti Anda.', timeLabel: '1 jam yang lalu' }
+  ],
+  igDMs: [
+    {
+      id: 'igdm_1',
+      participants: ['char_kae', 'char_happiness'],
+      messages: [
+        { id: 'm1', senderId: 'char_happiness', text: 'kae udah liat story aku?', time: '08.30' },
+        { id: 'm2', senderId: 'char_kae', text: 'udah, kamu kenapa? cerita sini', time: '08.32' }
+      ]
+    }
+  ],
+  waChats: [
+    {
+      id: 'wachat_happiness',
+      partnerId: 'char_happiness',
+      pinned: true,
+      archived: false,
+      unreadCount: 2,
+      messages: [
+        { id: 'wm1', senderId: 'char_happiness', text: 'aku wis sebenci iku sama dia', time: '22.06', status: 'read' },
+        { id: 'wm2', senderId: 'char_happiness', text: 'aku gamau di ganggu kali ini', time: '22.06', status: 'read' },
+        { id: 'wm3', senderId: 'char_happiness', text: 'cukup sih yang', time: '22.07', status: 'read' },
+        { id: 'wm4', senderId: 'char_happiness', text: 'ket isuk allahuakbar', time: '22.07', status: 'read' },
+        { id: 'wm5', senderId: 'char_kae', text: 'aku baru tau hari ini lo km blokir aurel dittku', time: '22.07', status: 'read' },
+        { id: 'wm6', senderId: 'char_kae', text: 'aman aku privat ttku', time: '22.07', status: 'read' },
+        { id: 'wm7', senderId: 'char_kae', text: 'apa perlu aku ga usah punya tiktok?', time: '22.07', status: 'read' },
+        { id: 'wm8', senderId: 'char_happiness', text: 'km kok mikire lgsg gitu?', time: '22.08', status: 'read' },
+        { id: 'wm9', senderId: 'char_happiness', text: 'udah tak ceritain kan kayak dia nyoba hubungin aku lewat adek e', time: '22.09', status: 'read' },
+        { id: 'wm10', senderId: 'char_happiness', text: 'via wa ne adek e', time: '22.09', status: 'read' }
+      ]
+    },
+    {
+      id: 'wachat_amelia',
+      partnerId: 'char_ameliaa',
+      pinned: false,
+      archived: false,
+      unreadCount: 1,
+      messages: [
+        { id: 'wm20', senderId: 'char_ameliaa', text: 'Kae nanti jadi kumpul kan?', time: 'Yesterday', status: 'read' }
+      ]
+    },
+    {
+      id: 'wachat_nathaniel',
+      partnerId: 'char_nathaniel',
+      pinned: false,
+      archived: false,
+      unreadCount: 0,
+      messages: [
+        { id: 'wm21', senderId: 'char_kae', text: 'Bro gua udah di depan', time: '00:16', status: 'read' }
+      ]
+    }
+  ],
+  waStatuses: [
+    { id: 'was_1', authorId: 'char_happiness', media: makeSceneArt('MOOD', 'offline for a bit.', '#fbcfe8', '#9d174d', '🌸'), caption: 'offline for a bit.', time: 'Today, 08.10', viewers: ['char_kae'] },
+    { id: 'was_2', authorId: 'char_ameliaa', media: makeSceneArt('COFFEE RUN', 'morning iced latte', '#fef3c7', '#92400e', '🧋'), caption: 'morning iced latte', time: 'Yesterday', viewers: ['char_kae', 'char_rachel'] }
+  ],
+  gallery: [
+    { id: 'gal_1', album: 'Favorites', title: 'Golden Hour Pier', url: makeSceneArt('GOLDEN HOUR', 'Menikmati tenangnya sore ini.', '#f97316', '#4c1d95', '🌅') },
+    { id: 'gal_2', album: 'AU Props', title: 'Pastel Bicycle Courtyard', url: BICYCLE_WALLPAPER },
+    { id: 'gal_3', album: 'Kae', title: 'Midnight Studio', url: makeSceneArt('2026 EDITION', 'chapter 14 begins.', '#1f2937', '#0f172a', '🖤') }
+  ],
+  notes: [
+    { id: 'note_1', folder: 'AU Script', title: "Kae's Notes", content: "AU Timeline — Chap 14:\n• Jangan lupa balas chat happiness♡\n• Post foto senja nanti jam 5\n• Rahasia Aurel jangan bocor.", updatedAt: '08.36' },
+    { id: 'note_2', folder: 'Personal', title: 'Playlist Ideas', content: '1. Midnight Rain\n2. Glue Song\n3. After Hours', updatedAt: 'Yesterday' }
+  ],
+  brimo: {
+    accountName: 'KAELNDRA PRATAMA',
+    accountNumber: '0341 0108 9926 531',
+    balance: 48750000,
+    transactions: [
+      { id: 'tx1', title: 'Transfer ke HAPPINESS', amount: -1500000, date: '14 Des 2026 • 08.12' },
+      { id: 'tx2', title: 'Top Up Dana / E-Wallet', amount: -500000, date: '13 Des 2026 • 19.40' },
+      { id: 'tx3', title: 'Transfer Masuk — Royalti', amount: 12500000, date: '12 Des 2026 • 14.05' }
+    ]
+  },
+  walletCards: [
+    { id: 'wc1', bank: 'Apple Cash — Kae', last4: '1826', balance: '$4,280.00', color: 'from-zinc-800 to-black' },
+    { id: 'wc2', bank: 'BRI Prioritas Black', last4: '9926', balance: 'Rp 48.750.000', color: 'from-blue-900 to-slate-900' }
+  ],
+  smsMessages: [
+    { id: 'sms1', from: 'BRI-INFO', text: 'Anda melakukan transfer Rp 1.500.000 ke rek tujuan. Saldo akhir Rp 48.750.000.', time: '08.12' },
+    { id: 'sms2', from: 'happiness♡', text: 'Pulsa darurat: bales WA aku sekarang.', time: '07.55' }
+  ]
+};
+
+let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+let activeApp = null;
+let autoSimIntervals = {};
+let musicPlaying = false;
+let audioCtx = null;
+let musicTimer = null;
+const TRACKS = [
+  'Midnight Rain — Kae',
+  'Glue Song — beabadoobee',
+  'After Hours — The Weeknd',
+  'Sunsetz — Cigarettes After Sex'
+];
+let currentTrackIdx = 0;
+
+/* ============================================================================
+   INDEXEDDB + LOCALSTORAGE PERSISTENCE LAYER
+   ============================================================================ */
+function initStorage() {
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('stateStore')) {
+          db.createObjectStore('stateStore');
+        }
+      };
+      req.onsuccess = (e) => {
+        dbInstance = e.target.result;
+        const tx = dbInstance.transaction('stateStore', 'readonly');
+        const store = tx.objectStore('stateStore');
+        const getReq = store.get('mainState');
+        getReq.onsuccess = () => {
+          if (getReq.result) {
+            appState = { ...DEFAULT_STATE, ...getReq.result };
+          } else {
+            const ls = localStorage.getItem('kae_iphone_state');
+            if (ls) appState = { ...DEFAULT_STATE, ...JSON.parse(ls) };
+          }
+          resolve();
+        };
+        getReq.onerror = () => resolve();
+      };
+      req.onerror = () => {
+        const ls = localStorage.getItem('kae_iphone_state');
+        if (ls) appState = { ...DEFAULT_STATE, ...JSON.parse(ls) };
+        resolve();
+      };
+    } catch (err) {
+      resolve();
+    }
+  });
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('kae_iphone_state', JSON.stringify(appState));
+  } catch (e) {}
+  if (dbInstance) {
+    try {
+      const tx = dbInstance.transaction('stateStore', 'readwrite');
+      tx.objectStore('stateStore').put(appState, 'mainState');
+    } catch (e) {}
+  }
+}
+
+/* ============================================================================
+   HELPERS: ACTIVE CHARACTER, TIME, WALLPAPER, TOAST BANNERS
+   ============================================================================ */
+function getActiveChar() {
+  return appState.characters.find(c => c.id === appState.settings.activeCharacterId) || appState.characters[0];
+}
+
+function getCharById(id) {
+  return appState.characters.find(c => c.id === id) || appState.characters[0];
+}
+
+function formatNumber(n) {
+  if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+  if (n >= 10000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+  return n.toLocaleString('id-ID');
+}
+
+function formatIDR(num) {
+  return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+}
+
+function showToast(appTitle, bodyText, appKey = null) {
+  const container = document.getElementById('bannerContainer');
+  const el = document.createElement('div');
+  el.className = 'ios-banner pointer-events-auto rounded-2xl bg-zinc-900/90 backdrop-blur-xl border border-white/15 p-3 text-white shadow-2xl flex items-center gap-3 cursor-pointer';
+  el.innerHTML = `
+    <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-bell text-amber-400 text-sm"></i>
+    </div>
+    <div class="flex-1 min-w-0">
+      <div class="text-[11px] font-extrabold text-white/70 uppercase tracking-wide">${appTitle} • now</div>
+      <div class="text-[12.5px] font-semibold truncate">${bodyText}</div>
+    </div>
+  `;
+  el.onclick = () => {
+    el.remove();
+    if (appKey) openApp(appKey);
+  };
+  container.appendChild(el);
+  setTimeout(() => { if (el.parentNode) el.remove(); }, 3400);
+}
+
+function applySystemAppearance() {
+  const screen = document.getElementById('iphoneScreen');
+  screen.classList.remove('theme-light', 'theme-gray');
+  if (appState.settings.theme === 'light') screen.classList.add('theme-light');
+  if (appState.settings.theme === 'gray') screen.classList.add('theme-gray');
+
+  document.getElementById('wallpaperLayer').style.backgroundImage = `url("${appState.settings.homeWallpaper}")`;
+  document.getElementById('statusBatteryText').textContent = appState.settings.batteryLevel;
+
+  // Time
+  const now = new Date();
+  const timeStr = appState.settings.useLiveTime
+    ? `${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')}`
+    : appState.settings.customTime;
+  document.getElementById('statusTime').textContent = timeStr;
+  document.getElementById('lockTime').textContent = timeStr;
+
+  // Airplane & Wi-Fi
+  document.getElementById('statusAirplane').classList.toggle('hidden', !appState.settings.airplaneMode);
+  document.getElementById('statusSignal').classList.toggle('hidden', appState.settings.airplaneMode);
+  document.getElementById('statusWifi').classList.toggle('hidden', !appState.settings.wifiEnabled);
+
+  // Active POV in Dynamic Island
+  const me = getActiveChar();
+  document.getElementById('diAvatar').src = me.avatar;
+  document.getElementById('diHandle').textContent = '@' + me.username;
+  document.getElementById('diExpAvatar').src = me.avatar;
+  document.getElementById('diExpName').textContent = `${me.fullName} (@${me.username})`;
+
+  // Home 1:1 Notes Widget sync
+  const noteInput = document.getElementById('homeNotesWidgetInput');
+  if (noteInput && document.activeElement !== noteInput) {
+    noteInput.value = appState.settings.homeNoteText;
+  }
+
+  // Home Badges
+  const totalWaUnread = appState.waChats.reduce((acc, c) => acc + (c.unreadCount || 0), 0);
+  const waBadge = document.getElementById('waHomeBadge');
+  waBadge.textContent = totalWaUnread > 0 ? totalWaUnread : '';
+  waBadge.classList.toggle('hidden', totalWaUnread === 0);
+
+  const igNotifCount = appState.igNotifications.filter(n => n.targetId === me.id).length;
+  const igBadge = document.getElementById('igHomeBadge');
+  igBadge.textContent = igNotifCount;
+  igBadge.classList.toggle('hidden', igNotifCount === 0);
+
+  // Status bar text contrast when inside light apps
+  const sb = document.getElementById('statusBar');
+  if (activeApp && appState.settings.theme === 'light') {
+    sb.classList.remove('text-white');
+    sb.classList.add('text-black');
+  } else {
+    sb.classList.remove('text-black');
+    sb.classList.add('text-white');
+  }
+}
+
+function renderHomeCalendarWidget() {
+  const grid = document.getElementById('widgetCalendarGrid');
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const today = now.getDate();
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  document.getElementById('widgetDotDay').textContent = String(today).padStart(2, '0');
+  document.getElementById('widgetMonth').textContent = now.toLocaleString('en-US', { month: 'long' }).toUpperCase();
+  document.getElementById('widgetWeekday').textContent = now.toLocaleString('en-US', { weekday: 'long' }).toUpperCase();
+
+  let cells = '';
+  for (let i = 0; i < firstDay; i++) cells += `<span></span>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const isToday = d === today;
+    cells += `<span class="${isToday ? 'bg-[#ff453a] text-white rounded-full font-black' : ''}">${d}</span>`;
+  }
+  grid.innerHTML = cells;
+}
+
+function syncHomeNoteWidget(val) {
+  appState.settings.homeNoteText = val;
+  if (appState.notes.length > 0) {
+    appState.notes[0].content = val;
+    appState.notes[0].updatedAt = document.getElementById('statusTime').textContent;
+  }
+  saveState();
+}
+
+/* ============================================================================
+   DYNAMIC ISLAND, CONTROL CENTER, LOCK SCREEN & MUSIC SYNTH
+   ============================================================================ */
+let diExpandedState = false;
+function expandDynamicIsland() {
+  diExpandedState = !diExpandedState;
+  const di = document.getElementById('dynamicIsland');
+  const col = document.getElementById('diCollapsed');
+  const exp = document.getElementById('diExpanded');
+  if (diExpandedState) {
+    di.style.width = '290px';
+    di.style.height = '106px';
+    di.style.borderRadius = '28px';
+    col.classList.add('hidden');
+    exp.classList.remove('hidden');
+    exp.classList.add('flex');
+  } else {
+    di.style.width = '116px';
+    di.style.height = '30px';
+    di.style.borderRadius = '24px';
+    exp.classList.add('hidden');
+    exp.classList.remove('flex');
+    col.classList.remove('hidden');
+  }
+}
+
+function toggleControlCenter() {
+  const cc = document.getElementById('controlCenter');
+  cc.classList.toggle('hidden');
+  cc.classList.toggle('flex');
+}
+
+function toggleLockScreen() {
+  const ls = document.getElementById('lockScreen');
+  const isHidden = ls.classList.contains('hidden');
+  if (isHidden) {
+    const list = document.getElementById('lockNotifications');
+    list.innerHTML = appState.igNotifications.slice(0, 3).map(n => {
+      const actor = getCharById(n.actorId);
+      return `<div class="rounded-2xl bg-white/15 backdrop-blur-md p-3 flex items-center gap-3">
+        <img src="${actor.avatar}" class="w-8 h-8 rounded-full object-cover" />
+        <div class="text-xs"><span class="font-extrabold">@${actor.username}</span> ${n.text}</div>
+      </div>`;
+    }).join('');
+    ls.classList.remove('hidden');
+    ls.classList.add('flex');
+  } else {
+    ls.classList.add('hidden');
+    ls.classList.remove('flex');
+  }
+}
+
+function setPhoneTheme(t) {
+  appState.settings.theme = t;
+  saveState();
+  applySystemAppearance();
+  if (activeApp) renderActiveApp();
+}
+
+function setBrightness(val) {
+  document.getElementById('brightnessLabel').textContent = val + '%';
+  document.getElementById('iphoneScreen').style.filter = `brightness(${val / 100})`;
+}
+
+function toggleAirplane() {
+  appState.settings.airplaneMode = !appState.settings.airplaneMode;
+  document.getElementById('ccAirplaneBtn').classList.toggle('bg-amber-500', appState.settings.airplaneMode);
+  saveState();
+  applySystemAppearance();
+}
+
+function toggleWifi() {
+  appState.settings.wifiEnabled = !appState.settings.wifiEnabled;
+  document.getElementById('ccWifiBtn').classList.toggle('bg-[#0a84ff]', appState.settings.wifiEnabled);
+  saveState();
+  applySystemAppearance();
+}
+
+// Web Audio API Ambient Chord Synth (Zero external audio URLs!)
+function toggleGlobalMusic() {
+  musicPlaying = !musicPlaying;
+  document.getElementById('diMusicBars').classList.toggle('hidden', !musicPlaying);
+  document.getElementById('diMusicBars').classList.toggle('flex', musicPlaying);
+  document.getElementById('diDot').classList.toggle('hidden', musicPlaying);
+  document.getElementById('diPlayIcon').className = musicPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+  document.getElementById('ccPlayIcon').className = musicPlaying ? 'fa-solid fa-pause text-xs' : 'fa-solid fa-play text-xs';
+
+  if (musicPlaying) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const playNote = () => {
+        if (!musicPlaying) return;
+        const freqs = [261.63, 329.63, 392.00, 493.88, 523.25];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freqs[Math.floor(Math.random() * freqs.length)];
+        gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.1);
+      };
+      playNote();
+      musicTimer = setInterval(playNote, 1200);
+      showToast('Spotify', 'Playing: ' + TRACKS[currentTrackIdx]);
+    } catch (e) {}
+  } else {
+    clearInterval(musicTimer);
+  }
+}
+
+function nextTrack() {
+  currentTrackIdx = (currentTrackIdx + 1) % TRACKS.length;
+  document.getElementById('diTrackName').textContent = TRACKS[currentTrackIdx];
+  document.getElementById('ccTrackTitle').textContent = TRACKS[currentTrackIdx];
+}
+
+function prevTrack() {
+  currentTrackIdx = (currentTrackIdx - 1 + TRACKS.length) % TRACKS.length;
+  document.getElementById('diTrackName').textContent = TRACKS[currentTrackIdx];
+  document.getElementById('ccTrackTitle').textContent = TRACKS[currentTrackIdx];
+}
+
+/* ============================================================================
+   MULTI-CHARACTER POV SWITCHER & CREATOR MODAL
+   ============================================================================ */
+function openCharacterSwitcher() {
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  const activeId = appState.settings.activeCharacterId;
+  modal.innerHTML = `
+    <div class="w-full max-h-[85%] rounded-3xl bg-[#1c1d22] text-white border border-white/15 p-4 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">AU Character POV Switcher</h3>
+          <p class="text-[11px] text-white/60">Pilih pemilik HP aktif atau buat karakter baru</p>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto space-y-2 no-scrollbar pr-0.5">
+        ${appState.characters.map(c => `
+          <div class="flex items-center justify-between p-2.5 rounded-2xl ${c.id === activeId ? 'bg-blue-600/30 border border-blue-400' : 'bg-white/5'}">
+            <div class="flex items-center gap-2.5 cursor-pointer flex-1" onclick="switchActiveCharacter('${c.id}')">
+              <img src="${c.avatar}" class="w-11 h-11 rounded-full object-cover" />
+              <div>
+                <div class="text-sm font-extrabold flex items-center gap-1">${c.fullName} ${c.verified ? '<i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>' : ''}</div>
+                <div class="text-xs text-white/60">@${c.username} • ${c.phone}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openEditCharacterModal('${c.id}')" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-xs font-bold">Edit</button>
+              ${c.id === activeId ? '<span class="px-2 py-1 rounded-xl bg-blue-500 text-[10px] font-black">AKTIF</span>' : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <button onclick="openEditCharacterModal(null)" class="w-full py-3 rounded-2xl bg-[#0a84ff] font-extrabold text-sm">
+        + Buat Karakter AU Baru
+      </button>
+    </div>
+  `;
+}
+
+function switchActiveCharacter(charId) {
+  appState.settings.activeCharacterId = charId;
+  const c = getCharById(charId);
+  appState.settings.deviceName = `${c.fullName}'s iPhone 18 Pro Max`;
+  saveState();
+  applySystemAppearance();
+  closeModal();
+  if (activeApp) renderActiveApp();
+  showToast('POV Switched', `Sekarang menggunakan HP sebagai ${c.fullName} (@${c.username})`);
+}
+
+function openEditCharacterModal(charId) {
+  const existing = charId ? getCharById(charId) : null;
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full max-h-[88%] rounded-3xl bg-[#1c1d22] text-white border border-white/15 p-4 flex flex-col gap-3 overflow-y-auto no-scrollbar">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">${existing ? 'Edit Profil Karakter' : 'Karakter AU Baru'}</h3>
+        <button onclick="openCharacterSwitcher()" class="text-xs font-bold text-white/70">Kembali</button>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <img id="charEditPreview" src="${existing ? existing.avatar : makeAvatar('#3b82f6', '#1e3a8a', 'NEW')}" class="w-20 h-20 rounded-full object-cover border-2 border-white/20" />
+        <label class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-bold cursor-pointer">
+          Upload Foto Profil
+          <input type="file" accept="image/*" class="hidden" onchange="previewFileToImg(this, 'charEditPreview')" />
+        </label>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div>
+          <label class="font-bold text-white/70">Nama Lengkap / Panggilan</label>
+          <input id="ceFullName" value="${existing ? existing.fullName : ''}" placeholder="Contoh: Kae" class="w-full mt-1 px-3 py-2 rounded-xl bg-white/10 font-semibold focus:outline-none" />
+        </div>
+        <div>
+          <label class="font-bold text-white/70">Username Instagram</label>
+          <input id="ceUsername" value="${existing ? existing.username : ''}" placeholder="tanpa @" class="w-full mt-1 px-3 py-2 rounded-xl bg-white/10 font-semibold focus:outline-none" />
+        </div>
+        <div>
+          <label class="font-bold text-white/70">Nama di WhatsApp</label>
+          <input id="ceWaName" value="${existing ? existing.waName : ''}" placeholder="Contoh: happiness♡" class="w-full mt-1 px-3 py-2 rounded-xl bg-white/10 font-semibold focus:outline-none" />
+        </div>
+        <div>
+          <label class="font-bold text-white/70">Nomor Telepon</label>
+          <input id="cePhone" value="${existing ? existing.phone : '+62 812-' + Math.floor(1000+Math.random()*9000) + '-' + Math.floor(1000+Math.random()*9000)}" class="w-full mt-1 px-3 py-2 rounded-xl bg-white/10 font-semibold focus:outline-none" />
+        </div>
+        <div>
+          <label class="font-bold text-white/70">Bio Instagram</label>
+          <textarea id="ceBio" rows="2" class="w-full mt-1 px-3 py-2 rounded-xl bg-white/10 font-semibold focus:outline-none">${existing ? existing.bio : '2026 AU character.'}</textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-bold text-white/70">Followers</label>
+            <input id="ceFollowers" type="number" value="${existing ? existing.followers : 1250}" class="w-full mt-1 px-3 py-2 rounded-xl bg-white/10 font-bold" />
+          </div>
+          <div>
+            <label class="font-bold text-white/70">Following</label>
+            <input id="ceFollowing" type="number" value="${existing ? existing.following : 180}" class="w-full mt-1 px-3 py-2 rounded-xl bg-white/10 font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="font-bold text-white/70">Musik Profil IG</label>
+          <input id="ceMusic" value="${existing ? existing.musicTitle : 'Midnight Rain — Kae'}" class="w-full mt-1 px-3 py-2 rounded-xl bg-white/10 font-semibold" />
+        </div>
+      </div>
+
+      <button onclick="saveCharacterForm('${charId || ''}')" class="w-full py-3 rounded-2xl bg-emerald-500 text-black font-extrabold text-sm">
+        Simpan Karakter
+      </button>
+    </div>
+  `;
+}
+
+function saveCharacterForm(charId) {
+  const fullName = document.getElementById('ceFullName').value.trim() || 'Karakter Baru';
+  const username = (document.getElementById('ceUsername').value.trim() || fullName.toLowerCase().replace(/\s+/g, '')).replace(/^@/, '');
+  const waName = document.getElementById('ceWaName').value.trim() || fullName;
+  const phone = document.getElementById('cePhone').value.trim();
+  const bio = document.getElementById('ceBio').value;
+  const followers = parseInt(document.getElementById('ceFollowers').value) || 0;
+  const following = parseInt(document.getElementById('ceFollowing').value) || 0;
+  const musicTitle = document.getElementById('ceMusic').value.trim();
+  const avatar = document.getElementById('charEditPreview').src;
+
+  if (charId) {
+    const c = getCharById(charId);
+    Object.assign(c, { fullName, username, waName, phone, bio, followers, following, musicTitle, avatar });
+  } else {
+    const newId = 'char_' + Date.now();
+    appState.characters.push({
+      id: newId, username, fullName, waName, phone, bio, avatar,
+      followers, following, verified: false, musicTitle, lastSeen: 'online'
+    });
+    appState.waChats.unshift({
+      id: 'wachat_' + Date.now(),
+      partnerId: newId,
+      pinned: false,
+      archived: false,
+      unreadCount: 0,
+      messages: [{ id: 'wm_' + Date.now(), senderId: newId, text: 'Halo! Ini akun baruku.', time: document.getElementById('statusTime').textContent, status: 'read' }]
+    });
+  }
+  saveState();
+  applySystemAppearance();
+  openCharacterSwitcher();
+}
+
+function previewFileToImg(input, imgId) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    document.getElementById(imgId).src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function closeModal() {
+  document.getElementById('modalLayer').classList.add('hidden');
+}
+
+/* ============================================================================
+   APP LAUNCHER & NAVIGATION
+   ============================================================================ */
+function openApp(appName) {
+  activeApp = appName;
+  const container = document.getElementById('appContainer');
+  container.className = 'app-window pt-11 pb-5';
+  renderActiveApp();
+  applySystemAppearance();
+}
+
+function closeApp() {
+  if (!activeApp) return;
+  activeApp = null;
+  const container = document.getElementById('appContainer');
+  container.className = 'hidden';
+  container.innerHTML = '';
+  applySystemAppearance();
+}
+
+function renderActiveApp() {
+  const container = document.getElementById('appContainer');
+  switch (activeApp) {
+    case 'whatsapp': renderWhatsApp(container); break;
+    case 'instagram': renderInstagram(container); break;
+    case 'photos': renderPhotosApp(container); break;
+    case 'camera': renderCameraApp(container); break;
+    case 'brimo': renderBrimoApp(container); break;
+    case 'wallet': renderWalletApp(container); break;
+    case 'notes': renderNotesApp(container); break;
+    case 'settings': renderSettingsApp(container); break;
+    case 'music': renderMusicApp(container); break;
+    case 'phone': renderPhoneApp(container); break;
+    case 'contacts': renderContactsApp(container); break;
+    case 'messages': renderMessagesApp(container); break;
+    case 'maps': renderMapsApp(container); break;
+    case 'health': renderHealthApp(container); break;
+    case 'calculator': renderCalculatorApp(container); break;
+    case 'safari': renderSafariApp(container); break;
+    case 'extras': renderUtilitiesApp(container); break;
+    default: closeApp();
+  }
+}
+
+/* ============================================================================
+   1. WHATSAPP 2026 SIMULATOR (EXACTLY MATCHING SCREENSHOTS 1, 2, 3)
+   ============================================================================ */
+let waTab = 'chats'; // 'updates' | 'calls' | 'tools' | 'chats' | 'settings'
+let activeWaChatId = null;
+let waSearchQuery = '';
+let waReplyingTo = null;
+let waSendAsPartner = false;
+
+function renderWhatsApp(container) {
+  const isDark = appState.settings.theme !== 'light';
+  const me = getActiveChar();
+
+  // If inside an active Chat Room (Matching Reference Image 2!)
+  if (activeWaChatId) {
+    const chat = appState.waChats.find(c => c.id === activeWaChatId);
+    if (!chat) { activeWaChatId = null; renderWhatsApp(container); return; }
+    chat.unreadCount = 0;
+    const partner = getCharById(chat.partnerId);
+    const totalUnread = appState.waChats.reduce((s, c) => s + (c.unreadCount || 0), 0);
+
+    container.innerHTML = `
+      <div class="flex-1 flex flex-col relative overflow-hidden" style="background-image: url('${appState.settings.waWallpaper}'); background-size: cover; background-position: center;">
+        <!-- Top Frosted Pill Header (Matching Reference Image 2) -->
+        <div class="px-3 pt-1 pb-2 flex items-center justify-between z-10">
+          <div class="flex items-center gap-2 bg-white/85 backdrop-blur-xl text-black px-2.5 py-1.5 rounded-full shadow-md max-w-[68%]">
+            <button onclick="activeWaChatId=null; renderActiveApp();" class="flex items-center gap-0.5 font-extrabold text-[14px] pr-1">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+              <span>${totalUnread || 2}</span>
+            </button>
+            <img src="${partner.avatar}" class="w-7 h-7 rounded-full object-cover shrink-0" />
+            <div class="truncate cursor-pointer" onclick="openEditCharacterModal('${partner.id}')">
+              <div class="text-[13.5px] font-extrabold leading-tight truncate">${partner.waName}</div>
+              <div class="text-[9.5px] font-semibold text-zinc-500 leading-none truncate">${partner.lastSeen}</div>
+            </div>
+          </div>
+
+          <!-- Right Video & Audio Call Pill (Matching Reference Image 2) -->
+          <div class="flex items-center gap-3.5 bg-white/85 backdrop-blur-xl text-black px-3.5 py-2 rounded-full shadow-md">
+            <button onclick="startSimulatedCall('${partner.id}', 'FaceTime Video')" class="text-[15px] hover:opacity-70"><i class="fa-solid fa-video"></i></button>
+            <button onclick="startSimulatedCall('${partner.id}', 'WhatsApp Voice')" class="text-[14px] hover:opacity-70"><i class="fa-solid fa-phone"></i></button>
+          </div>
+        </div>
+
+        <!-- AU POV Quick Switcher Bar inside Chat -->
+        <div class="mx-3 mb-1 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[10.5px] flex items-center justify-between">
+          <span>Kirim sebagai: <strong class="text-pink-300">${waSendAsPartner ? partner.waName : me.fullName + ' (You)'}</strong></span>
+          <div class="flex items-center gap-2">
+            <button onclick="waSendAsPartner = !waSendAsPartner; renderActiveApp();" class="px-2 py-0.5 rounded-full bg-white/20 font-bold">Balik Pengirim</button>
+            <button onclick="changeWaWallpaperPrompt()" class="px-2 py-0.5 rounded-full bg-white/20 font-bold">Wallpaper</button>
+          </div>
+        </div>
+
+        <!-- Messages Scroll Container -->
+        <div id="waMessagesBox" class="flex-1 overflow-y-auto px-3 py-2 space-y-1.5 no-scrollbar">
+          ${chat.messages.map(m => {
+            const isMine = m.senderId === me.id;
+            const bubbleBg = isMine
+              ? (isDark ? 'bg-[#2a2026] text-white' : 'bg-[#F9E2E7] text-[#1c1b1d]')
+              : (isDark ? 'bg-[#1f2428] text-white' : 'bg-white text-[#1c1b1d]');
+            return `
+              <div class="flex ${isMine ? 'justify-end' : 'justify-start'} group">
+                <div onclick="openWaMessageMenu('${chat.id}', '${m.id}')" class="max-w-[78%] rounded-[18px] ${isMine ? 'rounded-br-[4px]' : 'rounded-bl-[4px]'} ${bubbleBg} px-3 py-1.5 shadow-sm cursor-pointer relative">
+                  ${m.replyText ? `<div class="text-[10.5px] opacity-75 border-l-2 border-pink-400 pl-2 mb-1 truncate">${m.replyText}</div>` : ''}
+                  ${m.image ? `<img src="${m.image}" class="rounded-xl mb-1 max-h-48 w-full object-cover" />` : ''}
+                  ${m.isVoice ? `<div class="flex items-center gap-2 py-1 pr-2"><i class="fa-solid fa-play text-pink-500 text-xs"></i><div class="h-1.5 w-28 bg-current/25 rounded-full overflow-hidden"><div class="w-2/3 h-full bg-pink-500"></div></div><span class="text-[10px] font-bold">0:07</span></div>` : ''}
+                  <div class="text-[13.5px] font-medium leading-snug break-words">
+                    <span>${m.text}</span>
+                    <span class="inline-flex items-center gap-0.5 text-[9.5px] opacity-60 float-right ml-2 mt-1.5">
+                      ${m.time}
+                      ${isMine ? `<i class="fa-solid fa-check-double ${m.status === 'read' ? 'text-[#e11d48]' : ''}"></i>` : ''}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Reply Preview Banner -->
+        ${waReplyingTo ? `
+          <div class="mx-3 px-3 py-1.5 rounded-t-2xl bg-white/90 text-black text-xs flex items-center justify-between">
+            <span class="truncate">Replying: <strong>${waReplyingTo}</strong></span>
+            <button onclick="waReplyingTo=null; renderActiveApp();"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        ` : ''}
+
+        <!-- Bottom Input Bar (Matching Reference Image 2: +, Rounded Input + Sticker, Camera, Pink Mic/Send) -->
+        <div class="px-2.5 py-2 flex items-center gap-2 bg-transparent">
+          <label class="w-9 h-9 rounded-full bg-white/85 backdrop-blur-md text-black flex items-center justify-center shadow cursor-pointer shrink-0">
+            <i class="fa-solid fa-plus text-lg"></i>
+            <input type="file" accept="image/*" class="hidden" onchange="sendWaImageMessage(this, '${chat.id}')" />
+          </label>
+
+          <div class="flex-1 flex items-center bg-white/90 backdrop-blur-md rounded-full px-3 py-1.5 shadow text-black">
+            <input id="waChatInput" type="text" placeholder="Message" onkeydown="if(event.key==='Enter') sendWaTextMessage('${chat.id}')" class="flex-1 bg-transparent text-[14px] font-medium focus:outline-none" />
+            <button onclick="insertWaSticker('${chat.id}')" class="text-zinc-600 hover:text-black ml-1.5" title="Send Sticker"><i class="fa-regular fa-note-sticky text-base"></i></button>
+          </div>
+
+          <button onclick="sendWaVoiceNote('${chat.id}')" class="w-9 h-9 rounded-full bg-white/85 backdrop-blur-md text-black flex items-center justify-center shadow shrink-0" title="Camera / Photo">
+            <i class="fa-solid fa-camera text-sm"></i>
+          </button>
+
+          <button onclick="handleWaPrimaryAction('${chat.id}')" class="w-9 h-9 rounded-full bg-[#e91e63] text-white flex items-center justify-center shadow shrink-0" title="Send / Voice Note">
+            <i class="fa-solid fa-microphone text-sm"></i>
+          </button>
+        </div>
+      </div>
+    `;
+    const box = document.getElementById('waMessagesBox');
+    if (box) box.scrollTop = box.scrollHeight;
+    return;
+  }
+
+  // Main WhatsApp Tabs (Matching Reference Images 1 & 3)
+  const bgClass = isDark ? 'bg-[#0B1014] text-white' : 'bg-white text-black';
+  const subText = isDark ? 'text-[#8696A0]' : 'text-zinc-500';
+  const totalUnread = appState.waChats.reduce((s, c) => s + (c.unreadCount || 0), 0);
+
+  let bodyHtml = '';
+  if (waTab === 'chats') {
+    const filtered = appState.waChats.filter(c => {
+      const p = getCharById(c.partnerId);
+      return p.waName.toLowerCase().includes(waSearchQuery.toLowerCase());
+    });
+    bodyHtml = `
+      <!-- Top Action Row (Matching Reference Image 3) -->
+      <div class="px-4 pt-1 flex items-center justify-between">
+        <button onclick="openCharacterSwitcher()" class="w-8 h-8 rounded-full ${isDark ? 'bg-[#1F272B]' : 'bg-zinc-200'} flex items-center justify-center text-sm">
+          <i class="fa-solid fa-ellipsis"></i>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button onclick="openApp('camera')" class="w-8 h-8 rounded-full ${isDark ? 'bg-[#1F272B]' : 'bg-zinc-200'} flex items-center justify-center text-sm">
+            <i class="fa-solid fa-camera"></i>
+          </button>
+          <button onclick="openNewWaChatModal()" class="w-8 h-8 rounded-full bg-[#25D366] text-black flex items-center justify-center text-sm font-black">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bold Large Title "Chats" -->
+      <div class="px-4 pt-2 pb-2">
+        <h1 class="text-[30px] font-extrabold tracking-tight leading-none">Chats</h1>
+        <div class="mt-2.5 flex items-center gap-2 px-3 py-2 rounded-xl ${isDark ? 'bg-[#1F272B]' : 'bg-zinc-100'}">
+          <i class="fa-solid fa-magnifying-glass text-xs ${subText}"></i>
+          <input type="text" value="${waSearchQuery}" oninput="waSearchQuery=this.value; renderActiveApp();" placeholder="Search or ask business assistant" class="flex-1 bg-transparent text-[13.5px] focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Archived Row -->
+      <div class="px-4 py-2 flex items-center justify-between border-b ${isDark ? 'border-white/5' : 'border-zinc-100'}">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 flex justify-center"><i class="fa-solid fa-box-archive ${subText}"></i></div>
+          <span class="text-[14px] font-bold">Archived</span>
+        </div>
+        <span class="text-xs font-bold text-[#25D366]">21</span>
+      </div>
+
+      <!-- Chats List -->
+      <div class="flex-1 overflow-y-auto no-scrollbar divide-y ${isDark ? 'divide-white/5' : 'divide-zinc-100'}">
+        ${filtered.map(chat => {
+          const partner = getCharById(chat.partnerId);
+          const lastMsg = chat.messages[chat.messages.length - 1] || { text: '', time: '' };
+          const hasStatus = appState.waStatuses.some(s => s.authorId === partner.id);
+          return `
+            <div onclick="activeWaChatId='${chat.id}'; renderActiveApp();" class="px-4 py-2.5 flex items-center gap-3 cursor-pointer active:opacity-75">
+              <div class="${hasStatus ? 'wa-status-ring' : ''} shrink-0">
+                <img src="${partner.avatar}" class="w-12 h-12 rounded-full object-cover" />
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="text-[15.5px] font-extrabold truncate">${partner.waName}</span>
+                  <span class="text-[11.5px] font-semibold ${chat.unreadCount > 0 ? 'text-[#25D366]' : subText}">${lastMsg.time}</span>
+                </div>
+                <div class="flex items-center justify-between mt-0.5">
+                  <div class="text-[13px] ${subText} truncate flex items-center gap-1">
+                    ${lastMsg.senderId === me.id ? '<i class="fa-solid fa-check-double text-[10px] text-sky-400"></i>' : ''}
+                    <span class="truncate">${lastMsg.text || (lastMsg.image ? '📷 Photo' : '🎤 Voice message')}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 ml-2 shrink-0">
+                    ${chat.pinned ? `<i class="fa-solid fa-thumbtack text-[11px] rotate-45 ${subText}"></i>` : ''}
+                    ${chat.unreadCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#25D366] text-black text-[10.5px] font-black">${chat.unreadCount}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  } else if (waTab === 'updates') {
+    bodyHtml = `
+      <div class="p-4 space-y-4 overflow-y-auto flex-1 no-scrollbar">
+        <div class="flex items-center justify-between">
+          <h1 class="text-[28px] font-extrabold">Updates</h1>
+          <label class="px-3 py-1.5 rounded-full bg-[#25D366] text-black text-xs font-extrabold cursor-pointer">
+            + Add Status
+            <input type="file" accept="image/*" class="hidden" onchange="uploadWaStatus(this)" />
+          </label>
+        </div>
+        <div class="text-xs font-extrabold uppercase tracking-wider ${subText}">Recent Status (24h)</div>
+        <div class="space-y-3">
+          ${appState.waStatuses.map(st => {
+            const author = getCharById(st.authorId);
+            return `
+              <div onclick="viewWaStatus('${st.id}')" class="flex items-center gap-3 p-2 rounded-2xl ${isDark ? 'bg-white/5' : 'bg-zinc-100'} cursor-pointer">
+                <div class="wa-status-ring"><img src="${author.avatar}" class="w-12 h-12 rounded-full object-cover" /></div>
+                <div class="flex-1">
+                  <div class="font-extrabold text-sm">${author.waName}</div>
+                  <div class="text-xs ${subText}">${st.time} • ${st.caption}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  } else if (waTab === 'calls') {
+    bodyHtml = `
+      <div class="p-4 space-y-3 overflow-y-auto flex-1 no-scrollbar">
+        <h1 class="text-[28px] font-extrabold">Calls</h1>
+        ${appState.characters.filter(c => c.id !== me.id).map(c => `
+          <div class="flex items-center justify-between py-2">
+            <div class="flex items-center gap-3">
+              <img src="${c.avatar}" class="w-11 h-11 rounded-full object-cover" />
+              <div>
+                <div class="font-extrabold text-sm">${c.waName}</div>
+                <div class="text-xs ${subText}"><i class="fa-solid fa-arrow-down-left text-emerald-400 mr-1"></i>Incoming • Today</div>
+              </div>
+            </div>
+            <div class="flex gap-3 text-[#25D366]">
+              <button onclick="startSimulatedCall('${c.id}', 'WhatsApp Voice')"><i class="fa-solid fa-phone"></i></button>
+              <button onclick="startSimulatedCall('${c.id}', 'WhatsApp Video')"><i class="fa-solid fa-video"></i></button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (waTab === 'tools') {
+    bodyHtml = `
+      <div class="p-4 space-y-3 overflow-y-auto flex-1 no-scrollbar">
+        <h1 class="text-[28px] font-extrabold">AU RP Tools</h1>
+        <div class="rounded-2xl p-4 ${isDark ? 'bg-white/5' : 'bg-zinc-100'} space-y-3">
+          <div class="font-extrabold text-sm">Auto-Simulate Incoming Message</div>
+          <p class="text-xs ${subText}">Kirim pesan masuk otomatis dari karakter pilihan untuk kebutuhan screenshot AU.</p>
+          <select id="waSimSender" class="w-full p-2.5 rounded-xl bg-black/30 text-sm font-bold">
+            ${appState.characters.filter(c => c.id !== me.id).map(c => `<option value="${c.id}">${c.waName}</option>`).join('')}
+          </select>
+          <input id="waSimText" placeholder="Isi pesan masuk..." class="w-full p-2.5 rounded-xl bg-black/30 text-sm" />
+          <button onclick="triggerSimulatedIncomingWa()" class="w-full py-2.5 rounded-xl bg-[#25D366] text-black font-extrabold text-xs">Simulasikan Pesan Masuk</button>
+        </div>
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <div class="p-4 space-y-4 overflow-y-auto flex-1 no-scrollbar">
+        <h1 class="text-[28px] font-extrabold">Settings</h1>
+        <div onclick="openEditCharacterModal('${me.id}')" class="flex items-center gap-3.5 p-3 rounded-2xl ${isDark ? 'bg-white/5' : 'bg-zinc-100'} cursor-pointer">
+          <img src="${me.avatar}" class="w-14 h-14 rounded-full object-cover" />
+          <div>
+            <div class="font-extrabold text-base">${me.waName}</div>
+            <div class="text-xs ${subText}">${me.bio}</div>
+          </div>
+        </div>
+        <button onclick="openCharacterSwitcher()" class="w-full py-3 rounded-2xl bg-[#25D366] text-black font-extrabold text-sm">Ganti Akun Karakter (POV)</button>
+      </div>
+    `;
+  }
+
+  // Exact 5-Tab Bottom Navigation Bar from Reference Images 1 & 3: Updates, Calls, Tools, Chats (with green badge), Settings
+  container.innerHTML = `
+    <div class="flex-1 flex flex-col overflow-hidden ${bgClass}">
+      ${bodyHtml}
+      <div class="border-t ${isDark ? 'border-white/10 bg-[#0B1014]' : 'border-zinc-200 bg-zinc-50'} px-2 pt-2 pb-1 grid grid-cols-5 text-center select-none">
+        <button onclick="waTab='updates'; renderActiveApp();" class="flex flex-col items-center gap-1 relative ${waTab === 'updates' ? 'text-white font-extrabold' : subText}">
+          <div class="relative">
+            <i class="fa-solid fa-bullseye text-lg"></i>
+            <span class="w-2 h-2 rounded-full bg-[#25D366] absolute -top-0.5 -right-1"></span>
+          </div>
+          <span class="text-[10px]">Updates</span>
+        </button>
+
+        <button onclick="waTab='calls'; renderActiveApp();" class="flex flex-col items-center gap-1 ${waTab === 'calls' ? 'text-white font-extrabold' : subText}">
+          <i class="fa-solid fa-phone text-lg"></i>
+          <span class="text-[10px]">Calls</span>
+        </button>
+
+        <button onclick="waTab='tools'; renderActiveApp();" class="flex flex-col items-center gap-1 ${waTab === 'tools' ? 'text-white font-extrabold' : subText}">
+          <i class="fa-solid fa-store text-lg"></i>
+          <span class="text-[10px]">Tools</span>
+        </button>
+
+        <button onclick="waTab='chats'; renderActiveApp();" class="flex flex-col items-center gap-1 relative ${waTab === 'chats' ? (isDark ? 'text-white font-extrabold' : 'text-black font-extrabold') : subText}">
+          <div class="relative">
+            <i class="fa-solid fa-comments text-lg"></i>
+            ${totalUnread > 0 ? `<span class="absolute -top-1.5 -right-4 px-1.5 rounded-full bg-[#25D366] text-black text-[9.5px] font-black">${totalUnread}</span>` : ''}
+          </div>
+          <span class="text-[10px]">Chats</span>
+        </button>
+
+        <button onclick="waTab='settings'; renderActiveApp();" class="flex flex-col items-center gap-1 ${waTab === 'settings' ? 'text-white font-extrabold' : subText}">
+          <i class="fa-solid fa-gear text-lg"></i>
+          <span class="text-[10px]">Settings</span>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function handleWaPrimaryAction(chatId) {
+  const input = document.getElementById('waChatInput');
+  if (input && input.value.trim()) {
+    sendWaTextMessage(chatId);
+  } else {
+    sendWaVoiceNote(chatId);
+  }
+}
+
+function sendWaTextMessage(chatId) {
+  const input = document.getElementById('waChatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const chat = appState.waChats.find(c => c.id === chatId);
+  const me = getActiveChar();
+  const senderId = waSendAsPartner ? chat.partnerId : me.id;
+  chat.messages.push({
+    id: 'wm_' + Date.now(),
+    senderId,
+    text,
+    replyText: waReplyingTo || null,
+    time: document.getElementById('statusTime').textContent,
+    status: 'read'
+  });
+  waReplyingTo = null;
+  saveState();
+  renderActiveApp();
+}
+
+function sendWaImageMessage(input, chatId) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const chat = appState.waChats.find(c => c.id === chatId);
+    const me = getActiveChar();
+    chat.messages.push({
+      id: 'wm_' + Date.now(),
+      senderId: waSendAsPartner ? chat.partnerId : me.id,
+      text: '',
+      image: e.target.result,
+      time: document.getElementById('statusTime').textContent,
+      status: 'read'
+    });
+    saveState();
+    renderActiveApp();
+  };
+  reader.readAsDataURL(file);
+}
+
+function sendWaVoiceNote(chatId) {
+  const chat = appState.waChats.find(c => c.id === chatId);
+  const me = getActiveChar();
+  chat.messages.push({
+    id: 'wm_' + Date.now(),
+    senderId: waSendAsPartner ? chat.partnerId : me.id,
+    text: '',
+    isVoice: true,
+    time: document.getElementById('statusTime').textContent,
+    status: 'read'
+  });
+  saveState();
+  renderActiveApp();
+}
+
+function insertWaSticker(chatId) {
+  const stickers = ['🥺🤍', '😭🙏', '🫶✨', '😤💢', '🫠🩷', '👀🍵'];
+  const pick = stickers[Math.floor(Math.random() * stickers.length)];
+  const chat = appState.waChats.find(c => c.id === chatId);
+  const me = getActiveChar();
+  chat.messages.push({
+    id: 'wm_' + Date.now(),
+    senderId: waSendAsPartner ? chat.partnerId : me.id,
+    text: pick,
+    time: document.getElementById('statusTime').textContent,
+    status: 'read'
+  });
+  saveState();
+  renderActiveApp();
+}
+
+function openWaMessageMenu(chatId, msgId) {
+  const chat = appState.waChats.find(c => c.id === chatId);
+  const msg = chat.messages.find(m => m.id === msgId);
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full max-w-xs rounded-3xl bg-[#1f2024] text-white p-4 space-y-2.5 border border-white/15">
+      <div class="text-xs font-bold text-white/60 truncate">"${msg.text || 'Media'}"</div>
+      <button onclick="waReplyingTo='${(msg.text || 'Media').replace(/'/g, '')}'; closeModal(); renderActiveApp();" class="w-full py-2.5 rounded-xl bg-white/10 text-left px-3 text-sm font-bold">↩️ Balas (Reply)</button>
+      <button onclick="chatPinToggle('${chatId}'); closeModal();" class="w-full py-2.5 rounded-xl bg-white/10 text-left px-3 text-sm font-bold">📌 Sematkan Chat</button>
+      <button onclick="deleteWaMessage('${chatId}', '${msgId}'); closeModal();" class="w-full py-2.5 rounded-xl bg-rose-500/20 text-rose-400 text-left px-3 text-sm font-bold">🗑️ Hapus Pesan</button>
+      <button onclick="closeModal()" class="w-full py-2 rounded-xl bg-white/5 text-xs font-bold">Batal</button>
+    </div>
+  `;
+}
+
+function chatPinToggle(chatId) {
+  const c = appState.waChats.find(x => x.id === chatId);
+  if (c) c.pinned = !c.pinned;
+  saveState();
+  renderActiveApp();
+}
+
+function deleteWaMessage(chatId, msgId) {
+  const c = appState.waChats.find(x => x.id === chatId);
+  c.messages = c.messages.filter(m => m.id !== msgId);
+  saveState();
+  renderActiveApp();
+}
+
+function triggerSimulatedIncomingWa() {
+  const senderId = document.getElementById('waSimSender').value;
+  const text = document.getElementById('waSimText').value.trim() || 'P, posisi di mana?';
+  let chat = appState.waChats.find(c => c.partnerId === senderId);
+  if (!chat) {
+    chat = { id: 'wachat_' + Date.now(), partnerId: senderId, pinned: false, archived: false, unreadCount: 0, messages: [] };
+    appState.waChats.unshift(chat);
+  }
+  chat.messages.push({ id: 'wm_' + Date.now(), senderId, text, time: document.getElementById('statusTime').textContent, status: 'delivered' });
+  chat.unreadCount = (chat.unreadCount || 0) + 1;
+  saveState();
+  applySystemAppearance();
+  const sender = getCharById(senderId);
+  showToast('WhatsApp • ' + sender.waName, text, 'whatsapp');
+  waTab = 'chats';
+  renderActiveApp();
+}
+
+function openNewWaChatModal() {
+  const me = getActiveChar();
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full max-w-sm rounded-3xl bg-[#1f2024] text-white p-4 space-y-3 border border-white/15">
+      <div class="flex justify-between items-center">
+        <h3 class="font-extrabold text-sm">Mulai Chat Baru</h3>
+        <button onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-2 max-h-64 overflow-y-auto">
+        ${appState.characters.filter(c => c.id !== me.id).map(c => `
+          <div onclick="startWaChatWith('${c.id}')" class="flex items-center gap-3 p-2 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer">
+            <img src="${c.avatar}" class="w-10 h-10 rounded-full object-cover" />
+            <div><div class="text-sm font-bold">${c.waName}</div><div class="text-xs text-white/60">${c.phone}</div></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function startWaChatWith(partnerId) {
+  let chat = appState.waChats.find(c => c.partnerId === partnerId);
+  if (!chat) {
+    chat = { id: 'wachat_' + Date.now(), partnerId, pinned: false, archived: false, unreadCount: 0, messages: [] };
+    appState.waChats.unshift(chat);
+  }
+  activeWaChatId = chat.id;
+  saveState();
+  closeModal();
+  renderActiveApp();
+}
+
+function changeWaWallpaperPrompt() {
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full max-w-xs rounded-3xl bg-[#1f2024] text-white p-4 space-y-3">
+      <h3 class="font-extrabold text-sm">Wallpaper Chat WhatsApp</h3>
+      <button onclick="appState.settings.waWallpaper=BICYCLE_WALLPAPER; saveState(); closeModal(); renderActiveApp();" class="w-full py-2.5 rounded-xl bg-pink-500/30 border border-pink-400 text-xs font-bold">Pastel Bicycle Courtyard (Default)</button>
+      <label class="block w-full py-2.5 rounded-xl bg-white/15 text-center text-xs font-bold cursor-pointer">
+        Upload dari Perangkat
+        <input type="file" accept="image/*" class="hidden" onchange="uploadCustomWaWallpaper(this)" />
+      </label>
+      <button onclick="closeModal()" class="w-full py-2 text-xs text-white/60">Tutup</button>
+    </div>
+  `;
+}
+
+function uploadCustomWaWallpaper(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = (e) => {
+    appState.settings.waWallpaper = e.target.result;
+    saveState();
+    closeModal();
+    renderActiveApp();
+  };
+  r.readAsDataURL(f);
+}
+
+function uploadWaStatus(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = (e) => {
+    appState.waStatuses.unshift({
+      id: 'was_' + Date.now(),
+      authorId: getActiveChar().id,
+      media: e.target.result,
+      caption: 'New update ✨',
+      time: 'Just now',
+      viewers: []
+    });
+    saveState();
+    renderActiveApp();
+  };
+  r.readAsDataURL(f);
+}
+
+function viewWaStatus(stId) {
+  const st = appState.waStatuses.find(s => s.id === stId);
+  const author = getCharById(st.authorId);
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full h-[85%] rounded-3xl bg-black text-white relative overflow-hidden flex flex-col justify-between p-4">
+      <div class="flex items-center justify-between z-10">
+        <div class="flex items-center gap-2">
+          <img src="${author.avatar}" class="w-9 h-9 rounded-full" />
+          <div><div class="text-sm font-extrabold">${author.waName}</div><div class="text-[11px] text-white/70">${st.time}</div></div>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <img src="${st.media}" class="absolute inset-0 w-full h-full object-cover opacity-85" />
+      <div class="z-10 text-center bg-black/60 backdrop-blur-md p-3 rounded-2xl text-sm font-bold">${st.caption}</div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   2. INSTAGRAM AU SIMULATOR 2026 (iPhone 17/18 Pro Max Edition)
+      - Multi-Account Switcher
+      - Dynamic Auto-Like Engine (Non-uniform curves + Fast-Forward + Manual controls)
+      - Smart Context-Aware Auto-Comment Engine
+      - 24h Stories + Highlights + Two-Way DM + Real-time Notifications
+   ============================================================================ */
+let igTab = 'feed'; // 'feed' | 'explore' | 'create' | 'notifications' | 'profile' | 'dm'
+let activeIgProfileId = null;
+let activeIgDmId = null;
+let igCarouselIndex = {};
+
+function renderInstagram(container) {
+  const isDark = appState.settings.theme !== 'light';
+  const bg = isDark ? 'bg-[#000000] text-white' : 'bg-white text-black';
+  const muted = isDark ? 'text-zinc-400' : 'text-zinc-500';
+  const cardBorder = isDark ? 'border-white/10' : 'border-zinc-200';
+  const me = getActiveChar();
+  if (!activeIgProfileId) activeIgProfileId = me.id;
+
+  let contentHtml = '';
+
+  if (igTab === 'feed') {
+    contentHtml = `
+      <!-- Top IG 2026 Bar -->
+      <div class="px-4 py-2 flex items-center justify-between border-b ${cardBorder}">
+        <div class="flex items-center gap-1.5 cursor-pointer" onclick="openCharacterSwitcher()">
+          <span class="text-[22px] font-black tracking-tighter italic">Instagram</span>
+          <i class="fa-solid fa-chevron-down text-xs opacity-70"></i>
+        </div>
+        <div class="flex items-center gap-4 text-lg">
+          <button onclick="igTab='notifications'; renderActiveApp();" class="relative">
+            <i class="fa-regular fa-heart"></i>
+            <span class="w-2 h-2 rounded-full bg-[#ff3040] absolute -top-0.5 -right-0.5"></span>
+          </button>
+          <button onclick="igTab='dm'; renderActiveApp();" class="relative">
+            <i class="fa-regular fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stories Horizontal Tray -->
+      <div class="px-3 py-2.5 flex items-center gap-3 overflow-x-auto no-scrollbar border-b ${cardBorder}">
+        <!-- Your Story -->
+        <div class="flex flex-col items-center gap-1 shrink-0 cursor-pointer" onclick="openCreateStoryModal()">
+          <div class="relative">
+            <img src="${me.avatar}" class="w-16 h-16 rounded-full object-cover border ${cardBorder}" />
+            <span class="w-5 h-5 rounded-full bg-[#0095f6] text-white text-xs font-black flex items-center justify-center absolute bottom-0 right-0 border-2 border-black">+</span>
+          </div>
+          <span class="text-[11px] font-semibold">Your story</span>
+        </div>
+
+        ${appState.igStories.map(st => {
+          const author = getCharById(st.authorId);
+          return `
+            <div onclick="openStoryViewer('${st.id}')" class="flex flex-col items-center gap-1 shrink-0 cursor-pointer">
+              <div class="ig-story-ring">
+                <img src="${author.avatar}" class="w-[60px] h-[60px] rounded-full object-cover border-2 border-black" />
+              </div>
+              <span class="text-[11px] font-semibold max-w-[68px] truncate">${author.username}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- Feed Posts -->
+      <div class="flex-1 overflow-y-auto no-scrollbar divide-y ${cardBorder}">
+        ${appState.igPosts.map(post => renderIgPostCard(post, isDark, muted)).join('')}
+      </div>
+    `;
+  } else if (igTab === 'create') {
+    contentHtml = `
+      <div class="p-4 space-y-3 overflow-y-auto flex-1 no-scrollbar">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold">New AU Post</h2>
+          <button onclick="igTab='feed'; renderActiveApp();" class="text-xs font-bold ${muted}">Cancel</button>
+        </div>
+
+        <div class="rounded-2xl border border-dashed ${cardBorder} p-4 text-center space-y-2">
+          <div id="newPostPreviewBox" class="grid grid-cols-3 gap-1.5"></div>
+          <label class="inline-block px-4 py-2 rounded-full bg-[#0095f6] text-white text-xs font-extrabold cursor-pointer">
+            + Upload Foto / Carousel / Video
+            <input id="igNewMediaInput" type="file" accept="image/*,video/*" multiple class="hidden" onchange="previewNewIgMedia(this)" />
+          </label>
+        </div>
+
+        <textarea id="igNewCaption" rows="3" placeholder="Tulis caption atau quotes AU (AI Auto-Comment akan membaca konteksnya)..." class="w-full p-3 rounded-2xl ${isDark ? 'bg-zinc-900' : 'bg-zinc-100'} text-sm font-medium focus:outline-none"></textarea>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <input id="igNewLocation" placeholder="📍 Tambah Lokasi" class="p-2.5 rounded-xl ${isDark ? 'bg-zinc-900' : 'bg-zinc-100'} font-semibold" />
+          <input id="igNewTags" placeholder="🏷️ Tag akun (cth: happiness.archive)" class="p-2.5 rounded-xl ${isDark ? 'bg-zinc-900' : 'bg-zinc-100'} font-semibold" />
+        </div>
+
+        <!-- Auto-Like & Smart Auto-Comment Configuration Box -->
+        <div class="rounded-2xl p-3.5 ${isDark ? 'bg-zinc-900/90 border border-white/10' : 'bg-zinc-100'} space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sm text-pink-400">⚡ Auto-Like & Smart Comment</span>
+            <input id="igSimEnabled" type="checkbox" checked class="w-4 h-4 accent-pink-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="font-bold opacity-70">Target Like</label>
+              <input id="igSimTargetLikes" type="number" value="240" class="w-full mt-1 p-2 rounded-xl bg-black/30 font-extrabold" />
+            </div>
+            <div>
+              <label class="font-bold opacity-70">Kecepatan Simulasi</label>
+              <select id="igSimSpeed" class="w-full mt-1 p-2 rounded-xl bg-black/30 font-bold">
+                <option value="realistic">Realistic (Bertahap)</option>
+                <option value="fast">Fast (Cepat)</option>
+                <option value="slow">Slow (Santai)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="font-bold opacity-70">Jumlah Auto-Komentar</label>
+              <input id="igSimTargetComments" type="number" value="5" min="0" max="15" class="w-full mt-1 p-2 rounded-xl bg-black/30 font-extrabold" />
+            </div>
+            <div class="flex items-end pb-2">
+              <label class="flex items-center gap-2 font-bold">
+                <input id="igSimAutoComment" type="checkbox" checked class="accent-pink-500" />
+                <span>Smart Comment ON</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="publishNewIgPost()" class="w-full py-3 rounded-2xl bg-[#0095f6] text-white font-extrabold text-sm">
+          Share Post
+        </button>
+      </div>
+    `;
+  } else if (igTab === 'notifications') {
+    const myNotifs = appState.igNotifications.filter(n => n.targetId === me.id);
+    contentHtml = `
+      <div class="p-4 space-y-3 overflow-y-auto flex-1 no-scrollbar">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-extrabold">Notifications</h2>
+          <button onclick="appState.igNotifications = appState.igNotifications.filter(n => n.targetId !== '${me.id}'); saveState(); renderActiveApp();" class="text-xs font-bold text-rose-400">Clear</button>
+        </div>
+        ${myNotifs.length === 0 ? `<p class="text-xs ${muted} py-8 text-center">Belum ada notifikasi aktivitas untuk @${me.username}.</p>` : ''}
+        <div class="space-y-3">
+          ${myNotifs.map(n => {
+            const actor = getCharById(n.actorId);
+            return `
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="${actor.avatar}" class="w-10 h-10 rounded-full object-cover shrink-0" />
+                  <div class="text-xs leading-snug">
+                    <span class="font-extrabold">@${actor.username}</span> ${n.text}
+                    <span class="${muted} ml-1">${n.timeLabel}</span>
+                  </div>
+                </div>
+                ${n.type === 'follow' ? `<button onclick="toggleFollowChar('${actor.id}')" class="px-3 py-1 rounded-lg bg-[#0095f6] text-white text-[11px] font-bold shrink-0">Follow</button>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  } else if (igTab === 'explore') {
+    contentHtml = `
+      <div class="p-3 space-y-3 overflow-y-auto flex-1 no-scrollbar">
+        <div class="flex items-center gap-2 px-3 py-2 rounded-xl ${isDark ? 'bg-zinc-900' : 'bg-zinc-100'}">
+          <i class="fa-solid fa-magnifying-glass text-xs ${muted}"></i>
+          <input id="igExploreSearch" oninput="filterExploreAccounts(this.value)" placeholder="Search AU accounts..." class="flex-1 bg-transparent text-xs font-semibold focus:outline-none" />
+        </div>
+        <div id="igExploreAccounts" class="space-y-2">
+          ${appState.characters.map(c => `
+            <div onclick="activeIgProfileId='${c.id}'; igTab='profile'; renderActiveApp();" class="flex items-center justify-between p-2 rounded-xl ${isDark ? 'bg-zinc-900/60' : 'bg-zinc-50'} cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <img src="${c.avatar}" class="w-10 h-10 rounded-full object-cover" />
+                <div>
+                  <div class="text-xs font-extrabold">${c.username}</div>
+                  <div class="text-[11px] ${muted}">${c.fullName}</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold ${muted}">${formatNumber(c.followers)} followers</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="grid grid-cols-3 gap-0.5 pt-2">
+          ${appState.igPosts.map(p => `<img src="${p.images[0]}" onclick="igTab='feed'; renderActiveApp();" class="aspect-square object-cover w-full cursor-pointer" />`).join('')}
+        </div>
+      </div>
+    `;
+  } else if (igTab === 'dm') {
+    if (activeIgDmId) {
+      const dm = appState.igDMs.find(d => d.id === activeIgDmId);
+      const partnerId = dm.participants.find(id => id !== me.id) || dm.participants[0];
+      const partner = getCharById(partnerId);
+      contentHtml = `
+        <div class="flex-1 flex flex-col overflow-hidden">
+          <div class="px-3 py-2 border-b ${cardBorder} flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <button onclick="activeIgDmId=null; renderActiveApp();"><i class="fa-solid fa-arrow-left"></i></button>
+              <img src="${partner.avatar}" class="w-8 h-8 rounded-full object-cover" />
+              <div>
+                <div class="text-xs font-extrabold">${partner.fullName}</div>
+                <div class="text-[10px] ${muted}">@${partner.username}</div>
+              </div>
+            </div>
+            <button onclick="openCharacterSwitcher()" class="text-[10px] px-2 py-1 rounded-full bg-white/10 font-bold">Switch POV</button>
+          </div>
+          <div class="flex-1 overflow-y-auto p-3 space-y-2 no-scrollbar">
+            ${dm.messages.map(m => {
+              const mine = m.senderId === me.id;
+              return `<div class="flex ${mine ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[75%] px-3.5 py-2 rounded-2xl text-xs font-medium ${mine ? 'bg-[#3797f0] text-white' : (isDark ? 'bg-zinc-800 text-white' : 'bg-zinc-200 text-black')}">${m.text}</div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="p-2.5 border-t ${cardBorder} flex items-center gap-2">
+            <input id="igDmInput" placeholder="Message..." onkeydown="if(event.key==='Enter') sendIgDm('${dm.id}')" class="flex-1 px-3.5 py-2 rounded-full ${isDark ? 'bg-zinc-900' : 'bg-zinc-100'} text-xs focus:outline-none" />
+            <button onclick="sendIgDm('${dm.id}')" class="px-3.5 py-2 rounded-full bg-[#3797f0] text-white text-xs font-extrabold">Send</button>
+          </div>
+        </div>
+      `;
+    } else {
+      contentHtml = `
+        <div class="p-4 space-y-3 overflow-y-auto flex-1 no-scrollbar">
+          <div class="flex items-center gap-3">
+            <button onclick="igTab='feed'; renderActiveApp();"><i class="fa-solid fa-arrow-left"></i></button>
+            <h2 class="text-lg font-extrabold">${me.username}</h2>
+          </div>
+          <div class="text-xs font-extrabold">Messages</div>
+          ${appState.characters.filter(c => c.id !== me.id).map(c => {
+            let dm = appState.igDMs.find(d => d.participants.includes(me.id) && d.participants.includes(c.id));
+            const last = dm && dm.messages.length ? dm.messages[dm.messages.length - 1].text : 'Tap to message';
+            return `
+              <div onclick="openOrCreateIgDm('${c.id}')" class="flex items-center gap-3 py-1.5 cursor-pointer">
+                <img src="${c.avatar}" class="w-12 h-12 rounded-full object-cover" />
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-extrabold">${c.fullName}</div>
+                  <div class="text-xs ${muted} truncate">${last}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+  } else if (igTab === 'profile') {
+    const profileChar = getCharById(activeIgProfileId);
+    const isMe = profileChar.id === me.id;
+    const isFollowing = appState.follows.some(f => f.followerId === me.id && f.followingId === profileChar.id);
+    const userPosts = appState.igPosts.filter(p => p.authorId === profileChar.id);
+    const userHighlights = appState.igHighlights.filter(h => h.ownerId === profileChar.id);
+
+    contentHtml = `
+      <div class="flex-1 overflow-y-auto no-scrollbar">
+        <!-- Profile Header -->
+        <div class="px-4 py-2.5 flex items-center justify-between border-b ${cardBorder}">
+          <div class="flex items-center gap-1.5 cursor-pointer" onclick="openCharacterSwitcher()">
+            <i class="fa-solid fa-lock text-xs"></i>
+            <span class="text-base font-extrabold">${profileChar.username}</span>
+            ${profileChar.verified ? '<i class="fa-solid fa-circle-check text-[#0095f6] text-xs"></i>' : ''}
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+          </div>
+          <div class="flex items-center gap-4 text-lg">
+            <button onclick="igTab='create'; renderActiveApp();"><i class="fa-regular fa-square-plus"></i></button>
+            <button onclick="openCharacterSwitcher()"><i class="fa-solid fa-bars"></i></button>
+          </div>
+        </div>
+
+        <!-- Avatar + Stats -->
+        <div class="px-4 pt-3 flex items-center justify-between">
+          <img src="${profileChar.avatar}" class="w-20 h-20 rounded-full object-cover border ${cardBorder}" />
+          <div class="flex-1 flex justify-around text-center ml-3">
+            <div>
+              <div class="text-base font-extrabold">${userPosts.length}</div>
+              <div class="text-[11px] font-medium">Posts</div>
+            </div>
+            <div class="cursor-pointer" onclick="editProfileStatsPrompt('${profileChar.id}')">
+              <div class="text-base font-extrabold">${formatNumber(profileChar.followers)}</div>
+              <div class="text-[11px] font-medium">Followers</div>
+            </div>
+            <div class="cursor-pointer" onclick="editProfileStatsPrompt('${profileChar.id}')">
+              <div class="text-base font-extrabold">${formatNumber(profileChar.following)}</div>
+              <div class="text-[11px] font-medium">Following</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Name, Bio & Profile Music -->
+        <div class="px-4 pt-2 space-y-1">
+          <div class="text-xs font-extrabold">${profileChar.fullName}</div>
+          <div class="text-xs whitespace-pre-line leading-snug">${profileChar.bio}</div>
+          ${profileChar.musicTitle ? `
+            <div onclick="toggleGlobalMusic()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full ${isDark ? 'bg-zinc-900' : 'bg-zinc-100'} text-[11px] font-bold mt-1 cursor-pointer">
+              <i class="fa-solid fa-music text-[#1DB954] text-[10px]"></i>
+              <span>${profileChar.musicTitle}</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="px-4 pt-3 grid grid-cols-2 gap-2">
+          ${isMe ? `
+            <button onclick="openEditCharacterModal('${profileChar.id}')" class="py-1.5 rounded-lg ${isDark ? 'bg-zinc-800' : 'bg-zinc-200'} text-xs font-extrabold">Edit profile</button>
+            <button onclick="editProfileStatsPrompt('${profileChar.id}')" class="py-1.5 rounded-lg ${isDark ? 'bg-zinc-800' : 'bg-zinc-200'} text-xs font-extrabold">Edit Followers AU</button>
+          ` : `
+            <button onclick="toggleFollowChar('${profileChar.id}')" class="py-1.5 rounded-lg ${isFollowing ? (isDark ? 'bg-zinc-800' : 'bg-zinc-200') : 'bg-[#0095f6] text-white'} text-xs font-extrabold">${isFollowing ? 'Following' : 'Follow'}</button>
+            <button onclick="openOrCreateIgDm('${profileChar.id}')" class="py-1.5 rounded-lg ${isDark ? 'bg-zinc-800' : 'bg-zinc-200'} text-xs font-extrabold">Message</button>
+          `}
+        </div>
+
+        <!-- Story Highlights Row -->
+        <div class="px-4 py-3 flex items-center gap-3.5 overflow-x-auto no-scrollbar">
+          ${userHighlights.map(hl => `
+            <div onclick="openHighlightViewer('${hl.id}')" class="flex flex-col items-center gap-1 shrink-0 cursor-pointer">
+              <div class="w-14 h-14 rounded-full p-0.5 border ${cardBorder}">
+                <img src="${hl.cover}" class="w-full h-full rounded-full object-cover" />
+              </div>
+              <span class="text-[10.5px] font-semibold max-w-[60px] truncate">${hl.title}</span>
+            </div>
+          `).join('')}
+          ${isMe ? `
+            <div onclick="openCreateHighlightModal()" class="flex flex-col items-center gap-1 shrink-0 cursor-pointer">
+              <div class="w-14 h-14 rounded-full border ${cardBorder} flex items-center justify-center text-lg">+</div>
+              <span class="text-[10.5px] font-semibold">New</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="grid grid-cols-3 gap-0.5 border-t ${cardBorder}">
+          ${userPosts.map(p => `
+            <div onclick="igTab='feed'; renderActiveApp();" class="aspect-square relative cursor-pointer">
+              <img src="${p.images[0]}" class="w-full h-full object-cover" />
+              ${p.images.length > 1 ? '<i class="fa-solid fa-clone text-white text-xs absolute top-1.5 right-1.5 drop-shadow"></i>' : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // Instagram Bottom Navigation Bar (iPhone 17/18 Pro Max style)
+  container.innerHTML = `
+    <div class="flex-1 flex flex-col overflow-hidden ${bg}">
+      ${contentHtml}
+      <div class="border-t ${cardBorder} px-5 py-2.5 flex items-center justify-between text-xl">
+        <button onclick="igTab='feed'; renderActiveApp();" class="${igTab === 'feed' ? 'opacity-100' : 'opacity-60'}"><i class="fa-solid fa-house"></i></button>
+        <button onclick="igTab='explore'; renderActiveApp();" class="${igTab === 'explore' ? 'opacity-100' : 'opacity-60'}"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button onclick="igTab='create'; renderActiveApp();" class="${igTab === 'create' ? 'opacity-100' : 'opacity-60'}"><i class="fa-regular fa-square-plus"></i></button>
+        <button onclick="igTab='notifications'; renderActiveApp();" class="${igTab === 'notifications' ? 'opacity-100' : 'opacity-60'}"><i class="fa-regular fa-heart"></i></button>
+        <button onclick="activeIgProfileId='${me.id}'; igTab='profile'; renderActiveApp();" class="rounded-full ${igTab === 'profile' ? 'ring-2 ring-current' : ''}">
+          <img src="${me.avatar}" class="w-6 h-6 rounded-full object-cover" />
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderIgPostCard(post, isDark, muted) {
+  const author = getCharById(post.authorId);
+  const me = getActiveChar();
+  const isLiked = post.likedByIds.includes(me.id);
+  const slideIdx = igCarouselIndex[post.id] || 0;
+  const currentImg = post.images[slideIdx] || post.images[0];
+
+  return `
+    <div class="pb-3">
+      <!-- Post Header -->
+      <div class="px-3 py-2 flex items-center justify-between">
+        <div onclick="activeIgProfileId='${author.id}'; igTab='profile'; renderActiveApp();" class="flex items-center gap-2.5 cursor-pointer">
+          <div class="ig-story-ring"><img src="${author.avatar}" class="w-8 h-8 rounded-full object-cover border border-black" /></div>
+          <div>
+            <div class="text-xs font-extrabold flex items-center gap-1">
+              <span>${author.username}</span>
+              ${author.verified ? '<i class="fa-solid fa-circle-check text-[#0095f6] text-[10px]"></i>' : ''}
+            </div>
+            ${post.location ? `<div class="text-[10px] ${muted}">${post.location}</div>` : ''}
+          </div>
+        </div>
+        <button onclick="openPostSimControlModal('${post.id}')" class="px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-400 text-[10px] font-extrabold">
+          ⚡ Auto-Sim (${post.autoSim?.active ? 'ON' : 'Panel'})
+        </button>
+      </div>
+
+      <!-- Post Media / Carousel -->
+      <div class="relative w-full aspect-square bg-zinc-900 overflow-hidden" ondblclick="toggleLikeIgPost('${post.id}')">
+        ${post.mediaType === 'video'
+          ? `<video src="${currentImg}" controls class="w-full h-full object-cover"></video>`
+          : `<img src="${currentImg}" class="w-full h-full object-cover" />`
+        }
+        ${post.images.length > 1 ? `
+          <div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-bold">${slideIdx + 1}/${post.images.length}</div>
+          <button onclick="cyclePostCarousel('${post.id}', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/50 text-white text-xs"><i class="fa-solid fa-chevron-left"></i></button>
+          <button onclick="cyclePostCarousel('${post.id}', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/50 text-white text-xs"><i class="fa-solid fa-chevron-right"></i></button>
+        ` : ''}
+      </div>
+
+      <!-- Action Icons -->
+      <div class="px-3 pt-2.5 flex items-center justify-between text-xl">
+        <div class="flex items-center gap-4">
+          <button onclick="toggleLikeIgPost('${post.id}')" class="${isLiked ? 'text-[#ff3040]' : ''}">
+            <i class="${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+          </button>
+          <button onclick="openPostCommentsModal('${post.id}')"><i class="fa-regular fa-comment"></i></button>
+          <button onclick="showToast('Instagram', 'Post shared to Direct Message')"><i class="fa-regular fa-paper-plane"></i></button>
+        </div>
+        <button onclick="openPostSimControlModal('${post.id}')" class="text-sm font-extrabold text-sky-400">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+      </div>
+
+      <!-- Likes & Caption -->
+      <div class="px-3 pt-1.5 space-y-1 text-xs">
+        <div class="font-extrabold cursor-pointer" onclick="openPostSimControlModal('${post.id}')">${formatNumber(post.likes)} likes</div>
+        <div>
+          <span class="font-extrabold mr-1">${author.username}</span>
+          <span>${post.caption}</span>
+        </div>
+        ${post.taggedUsernames?.length ? `<div class="text-sky-400 font-semibold">${post.taggedUsernames.map(t => '@' + t.replace('@', '')).join(' ')}</div>` : ''}
+        ${post.comments.length > 0 ? `
+          <div onclick="openPostCommentsModal('${post.id}')" class="${muted} cursor-pointer pt-0.5">
+            View all ${post.comments.length} comments
+          </div>
+          <div class="space-y-0.5">
+            ${post.comments.slice(-2).map(c => {
+              const ca = getCharById(c.authorId);
+              return `<div><span class="font-extrabold mr-1">${ca.username}</span><span>${c.text}</span></div>`;
+            }).join('')}
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function cyclePostCarousel(postId, dir) {
+  const post = appState.igPosts.find(p => p.id === postId);
+  const cur = igCarouselIndex[postId] || 0;
+  igCarouselIndex[postId] = (cur + dir + post.images.length) % post.images.length;
+  renderActiveApp();
+}
+
+function toggleLikeIgPost(postId) {
+  const post = appState.igPosts.find(p => p.id === postId);
+  const me = getActiveChar();
+  const idx = post.likedByIds.indexOf(me.id);
+  if (idx >= 0) {
+    post.likedByIds.splice(idx, 1);
+    post.likes = Math.max(0, post.likes - 1);
+  } else {
+    post.likedByIds.push(me.id);
+    post.likes += 1;
+  }
+  saveState();
+  renderActiveApp();
+}
+
+/* ============================================================================
+   DYNAMIC AUTO-LIKE & SMART CONTEXT-AWARE AUTO-COMMENT ENGINE
+   ============================================================================ */
+let pendingNewPostMedia = [];
+let pendingNewPostType = 'image';
+
+function previewNewIgMedia(input) {
+  const files = Array.from(input.files || []);
+  if (!files.length) return;
+  pendingNewPostMedia = [];
+  pendingNewPostType = files[0].type.startsWith('video/') ? 'video' : 'image';
+  const box = document.getElementById('newPostPreviewBox');
+  box.innerHTML = '';
+
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      pendingNewPostMedia.push(e.target.result);
+      box.innerHTML += pendingNewPostType === 'video'
+        ? `<video src="${e.target.result}" class="aspect-square object-cover rounded-xl"></video>`
+        : `<img src="${e.target.result}" class="aspect-square object-cover rounded-xl" />`;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function generateSmartContextualComments(captionText) {
+  const lower = (captionText || '').toLowerCase();
+  const pools = {
+    sunset_beach: [
+      "View-nya bagus banget.",
+      "Jadi pengen ke sana.",
+      "Senjanya indah sekali.",
+      "Tempatnya di mana?",
+      "Calm banget vibes-nya.",
+      "Golden hour gak pernah gagal ✨"
+    ],
+    food: [
+      "Enak banget kelihatannya.",
+      "Jadi lapar.",
+      "Spill tempatnya dong!",
+      "Favorit aku juga!",
+      "Ngiler tengah malem liat ini 😭"
+    ],
+    sad_healing: [
+      "Aamiin, semoga selalu ada hal baik yang datang.",
+      "Beautiful! Semangat terus ya.",
+      "Setuju banget, semua pasti ada waktunya.",
+      "Semoga hari-harimu selalu menyenangkan.",
+      "Peluk jauh, everything will be okay 🤍",
+      "Love this picture!"
+    ],
+    romantic: [
+      "Gemes banget kalian berdua 🥺",
+      "Langgeng terus ya!",
+      "Aura orang jatuh cinta emang beda.",
+      "Sweet banget sih caption-nya."
+    ],
+    general: [
+      "Cantiknyaa.",
+      "Love this picture!",
+      "Aesthetic banget feed-nya 🔥",
+      "Kece parah sih ini.",
+      "Vibes-nya dapet banget!"
+    ]
+  };
+
+  let chosen = [...pools.general];
+  if (/pantai|senja|sore|langit|sunset|laut|view|tenang/.test(lower)) chosen = [...pools.sunset_beach, ...pools.sad_healing];
+  else if (/makan|food|kopi|coffee|lapar|enak|favorite/.test(lower)) chosen = [...pools.food, ...pools.general];
+  else if (/baik|sedih|sakit|lelah|cape|kuat|waktu|semangat|hurt|heal/.test(lower)) chosen = [...pools.sad_healing, ...pools.general];
+  else if (/sayang|love|rindu|kamu|kita|cinta|♡/.test(lower)) chosen = [...pools.romantic, ...pools.general];
+
+  // Shuffle uniquely
+  return chosen.sort(() => Math.random() - 0.5);
+}
+
+function publishNewIgPost() {
+  const me = getActiveChar();
+  const caption = document.getElementById('igNewCaption').value.trim() || '2026 moments.';
+  const location = document.getElementById('igNewLocation').value.trim();
+  const tagsRaw = document.getElementById('igNewTags').value.trim();
+  const taggedUsernames = tagsRaw ? tagsRaw.split(/[\s,]+/).filter(Boolean) : [];
+  const simEnabled = document.getElementById('igSimEnabled').checked;
+  const targetLikes = parseInt(document.getElementById('igSimTargetLikes').value) || 120;
+  const speed = document.getElementById('igSimSpeed').value;
+  const targetComments = parseInt(document.getElementById('igSimTargetComments').value) || 4;
+  const autoCommentOn = document.getElementById('igSimAutoComment').checked;
+
+  const images = pendingNewPostMedia.length > 0
+    ? [...pendingNewPostMedia]
+    : [makeSceneArt('KAE ARCHIVE', caption.slice(0, 26), '#3b82f6', '#1e1b4b', '📸')];
+
+  const newPost = {
+    id: 'post_' + Date.now(),
+    authorId: me.id,
+    images,
+    mediaType: pendingNewPostType,
+    caption,
+    location,
+    taggedUsernames,
+    likes: 0,
+    likedByIds: [],
+    comments: [],
+    createdAt: Date.now(),
+    autoSim: {
+      active: simEnabled,
+      targetLikes,
+      speed,
+      maxLikers: targetLikes,
+      autoCommentOn,
+      targetComments,
+      elapsedMinutes: 0,
+      commentQueue: generateSmartContextualComments(caption).slice(0, targetComments)
+    }
+  };
+
+  appState.igPosts.unshift(newPost);
+  pendingNewPostMedia = [];
+  saveState();
+  igTab = 'feed';
+  renderActiveApp();
+
+  if (simEnabled) {
+    startPostAutoSimulation(newPost.id);
+  }
+}
+
+function startPostAutoSimulation(postId) {
+  if (autoSimIntervals[postId]) clearInterval(autoSimIntervals[postId]);
+  const post = appState.igPosts.find(p => p.id === postId);
+  if (!post || !post.autoSim?.active) return;
+
+  const delayMs = post.autoSim.speed === 'fast' ? 1400 : (post.autoSim.speed === 'slow' ? 5000 : 2800);
+
+  autoSimIntervals[postId] = setInterval(() => {
+    runPostSimTick(postId);
+  }, delayMs);
+}
+
+function runPostSimTick(postId) {
+  const post = appState.igPosts.find(p => p.id === postId);
+  if (!post || !post.autoSim?.active) {
+    clearInterval(autoSimIntervals[postId]);
+    return;
+  }
+
+  post.autoSim.elapsedMinutes += 1;
+  const remaining = post.autoSim.targetLikes - post.likes;
+  if (remaining <= 0 && (!post.autoSim.commentQueue || post.autoSim.commentQueue.length === 0)) {
+    post.autoSim.active = false;
+    clearInterval(autoSimIntervals[postId]);
+    saveState();
+    if (activeApp === 'instagram') renderActiveApp();
+    return;
+  }
+
+  // Organic non-linear increment curve (e.g., +6, +12, +19, +45...)
+  if (remaining > 0) {
+    const step = Math.min(remaining, Math.max(2, Math.ceil(remaining * (0.12 + Math.random() * 0.16))));
+    post.likes += step;
+
+    // Pick a unique fictional character account that hasn't liked this post yet
+    const eligibleLikers = appState.characters.filter(c => c.id !== post.authorId && !post.likedByIds.includes(c.id));
+    if (eligibleLikers.length > 0) {
+      const liker = eligibleLikers[Math.floor(Math.random() * eligibleLikers.length)];
+      post.likedByIds.push(liker.id);
+      const phrases = ['menyukai postingan Anda.', 'memberikan Like.', 'menyukai foto Anda.'];
+      const phrase = phrases[Math.floor(Math.random() * phrases.length)];
+
+      appState.igNotifications.unshift({
+        id: 'n_' + Date.now() + Math.random(),
+        actorId: liker.id,
+        targetId: post.authorId,
+        type: 'like',
+        text: phrase,
+        timeLabel: 'Baru saja',
+        postId: post.id
+      });
+      showToast('Instagram', `@${liker.username} ${phrase}`, 'instagram');
+    }
+  }
+
+  // Staggered Smart Context-Aware Comment Arrival
+  if (post.autoSim.autoCommentOn && post.autoSim.commentQueue && post.autoSim.commentQueue.length > 0) {
+    const usedCommenters = post.comments.map(c => c.authorId);
+    const eligibleCommenters = appState.characters.filter(c => c.id !== post.authorId && !usedCommenters.includes(c.id));
+    if (eligibleCommenters.length > 0) {
+      const commenter = eligibleCommenters[Math.floor(Math.random() * eligibleCommenters.length)];
+      const commentText = post.autoSim.commentQueue.shift();
+      post.comments.push({
+        id: 'c_' + Date.now() + Math.random(),
+        authorId: commenter.id,
+        text: commentText,
+        time: 'Baru saja',
+        replies: []
+      });
+      appState.igNotifications.unshift({
+        id: 'nc_' + Date.now() + Math.random(),
+        actorId: commenter.id,
+        targetId: post.authorId,
+        type: 'comment',
+        text: `mengomentari postingan Anda: "${commentText}"`,
+        timeLabel: 'Baru saja',
+        postId: post.id
+      });
+      showToast('Instagram', `@${commenter.username}: ${commentText}`, 'instagram');
+    }
+  }
+
+  saveState();
+  applySystemAppearance();
+  if (activeApp === 'instagram') renderActiveApp();
+}
+
+function openPostSimControlModal(postId) {
+  const post = appState.igPosts.find(p => p.id === postId);
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full max-w-sm rounded-3xl bg-[#1c1d22] text-white border border-white/15 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold">⚡ AU Post & Auto-Like Control</h3>
+        <button onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1.5 text-center">
+        <button onclick="adjustPostLikes('${postId}', 1)" class="py-2 rounded-xl bg-white/10 text-xs font-extrabold">+1 Like</button>
+        <button onclick="adjustPostLikes('${postId}', 25)" class="py-2 rounded-xl bg-white/10 text-xs font-extrabold">+25 Like</button>
+        <button onclick="adjustPostLikes('${postId}', -1)" class="py-2 rounded-xl bg-white/10 text-xs font-extrabold">-1 Like</button>
+        <button onclick="resetPostLikes('${postId}')" class="py-2 rounded-xl bg-rose-500/20 text-rose-400 text-xs font-extrabold">Reset</button>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-white/5 space-y-2 text-xs">
+        <div class="flex justify-between">
+          <span class="font-bold">Current Likes:</span>
+          <span class="font-extrabold text-pink-400">${post.likes} / ${post.autoSim?.targetLikes || 240}</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="simModalTarget" type="number" value="${post.autoSim?.targetLikes || 240}" class="flex-1 p-2 rounded-xl bg-black/40 font-bold" />
+          <button onclick="restartSimWithTarget('${postId}')" class="px-3 py-2 rounded-xl bg-[#0095f6] font-extrabold">Run Auto</button>
+        </div>
+        <button onclick="runPostSimTick('${postId}'); openPostSimControlModal('${postId}');" class="w-full py-2 rounded-xl bg-emerald-500 text-black font-extrabold">
+          ⏩ Fast-Forward +1 Menit Simulasi
+        </button>
+      </div>
+
+      <div class="space-y-1.5 text-xs">
+        <label class="font-bold text-white/70">Edit Caption Postingan</label>
+        <textarea id="editPostCapInput" rows="2" class="w-full p-2 rounded-xl bg-white/10">${post.caption}</textarea>
+        <div class="flex gap-2">
+          <button onclick="saveEditedPostCaption('${postId}')" class="flex-1 py-2 rounded-xl bg-white/15 font-bold">Simpan Caption</button>
+          <button onclick="deleteIgPost('${postId}')" class="px-3 py-2 rounded-xl bg-rose-600 font-bold">Hapus Post</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function adjustPostLikes(postId, delta) {
+  const p = appState.igPosts.find(x => x.id === postId);
+  p.likes = Math.max(0, p.likes + delta);
+  saveState();
+  openPostSimControlModal(postId);
+  if (activeApp === 'instagram') renderActiveApp();
+}
+
+function resetPostLikes(postId) {
+  const p = appState.igPosts.find(x => x.id === postId);
+  p.likes = 0;
+  p.likedByIds = [];
+  saveState();
+  openPostSimControlModal(postId);
+  if (activeApp === 'instagram') renderActiveApp();
+}
+
+function restartSimWithTarget(postId) {
+  const p = appState.igPosts.find(x => x.id === postId);
+  const t = parseInt(document.getElementById('simModalTarget').value) || 240;
+  p.autoSim = {
+    ...p.autoSim,
+    active: true,
+    targetLikes: t,
+    autoCommentOn: true,
+    commentQueue: generateSmartContextualComments(p.caption).slice(0, 4)
+  };
+  saveState();
+  startPostAutoSimulation(postId);
+  closeModal();
+}
+
+function saveEditedPostCaption(postId) {
+  const p = appState.igPosts.find(x => x.id === postId);
+  p.caption = document.getElementById('editPostCapInput').value;
+  saveState();
+  closeModal();
+  renderActiveApp();
+}
+
+function deleteIgPost(postId) {
+  appState.igPosts = appState.igPosts.filter(p => p.id !== postId);
+  saveState();
+  closeModal();
+  renderActiveApp();
+}
+
+function openPostCommentsModal(postId) {
+  const post = appState.igPosts.find(p => p.id === postId);
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full h-[78%] rounded-3xl bg-[#1c1d22] text-white border border-white/15 p-4 flex flex-col justify-between">
+      <div class="flex items-center justify-between pb-2 border-b border-white/10">
+        <span class="text-sm font-extrabold">Comments (${post.comments.length})</span>
+        <button onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto py-3 space-y-3 no-scrollbar">
+        ${post.comments.map(c => {
+          const author = getCharById(c.authorId);
+          return `
+            <div class="space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <img src="${author.avatar}" class="w-8 h-8 rounded-full object-cover" />
+                  <div class="text-xs">
+                    <span class="font-extrabold">${author.username}</span> <span class="text-white/50">${c.time}</span>
+                    <div class="mt-0.5">${c.text}</div>
+                    <button onclick="replyToIgComment('${postId}', '${c.id}', '${author.username}')" class="text-[10px] font-bold text-white/60 mt-1">Reply</button>
+                  </div>
+                </div>
+                <button onclick="deleteIgComment('${postId}', '${c.id}')" class="text-[10px] text-rose-400"><i class="fa-solid fa-trash"></i></button>
+              </div>
+              ${(c.replies || []).map(r => {
+                const ra = getCharById(r.authorId);
+                return `<div class="ml-10 text-[11px] bg-white/5 p-2 rounded-xl"><span class="font-extrabold">@${ra.username}</span> ${r.text}</div>`;
+              }).join('')}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="pt-2 border-t border-white/10 space-y-1.5">
+        <select id="commentAsChar" class="w-full p-1.5 rounded-xl bg-white/10 text-[11px] font-bold">
+          ${appState.characters.map(c => `<option value="${c.id}" ${c.id === getActiveChar().id ? 'selected' : ''}>Komentar sebagai @${c.username}</option>`).join('')}
+        </select>
+        <div class="flex gap-2">
+          <input id="newIgCommentInput" placeholder="Add a comment..." class="flex-1 px-3 py-2 rounded-full bg-white/10 text-xs focus:outline-none" />
+          <button onclick="submitIgComment('${postId}')" class="px-4 py-2 rounded-full bg-[#0095f6] text-xs font-extrabold">Post</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function submitIgComment(postId) {
+  const post = appState.igPosts.find(p => p.id === postId);
+  const text = document.getElementById('newIgCommentInput').value.trim();
+  const authorId = document.getElementById('commentAsChar').value;
+  if (!text) return;
+  post.comments.push({ id: 'c_' + Date.now(), authorId, text, time: 'Baru saja', replies: [] });
+  saveState();
+  openPostCommentsModal(postId);
+  if (activeApp === 'instagram') renderActiveApp();
+}
+
+function replyToIgComment(postId, commentId, targetUsername) {
+  const input = document.getElementById('newIgCommentInput');
+  input.value = `@${targetUsername} `;
+  input.focus();
+}
+
+function deleteIgComment(postId, commentId) {
+  const post = appState.igPosts.find(p => p.id === postId);
+  post.comments = post.comments.filter(c => c.id !== commentId);
+  saveState();
+  openPostCommentsModal(postId);
+  if (activeApp === 'instagram') renderActiveApp();
+}
+
+function toggleFollowChar(targetCharId) {
+  const me = getActiveChar();
+  const target = getCharById(targetCharId);
+  const idx = appState.follows.findIndex(f => f.followerId === me.id && f.followingId === targetCharId);
+  if (idx >= 0) {
+    appState.follows.splice(idx, 1);
+    target.followers = Math.max(0, target.followers - 1);
+    me.following = Math.max(0, me.following - 1);
+  } else {
+    appState.follows.push({ followerId: me.id, followingId: targetCharId });
+    target.followers += 1;
+    me.following += 1;
+    appState.igNotifications.unshift({
+      id: 'nf_' + Date.now(),
+      actorId: me.id,
+      targetId: targetCharId,
+      type: 'follow',
+      text: 'mulai mengikuti Anda.',
+      timeLabel: 'Baru saja'
+    });
+  }
+  saveState();
+  renderActiveApp();
+}
+
+function editProfileStatsPrompt(charId) {
+  const c = getCharById(charId);
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full max-w-xs rounded-3xl bg-[#1c1d22] text-white p-4 space-y-3 border border-white/15">
+      <h3 class="text-sm font-extrabold">Atur Followers & Following AU (@${c.username})</h3>
+      <div class="space-y-2 text-xs">
+        <div>
+          <label class="font-bold text-white/70">Jumlah Followers</label>
+          <input id="statFollowersIn" type="number" value="${c.followers}" class="w-full mt-1 p-2.5 rounded-xl bg-white/10 font-extrabold" />
+        </div>
+        <div>
+          <label class="font-bold text-white/70">Jumlah Following</label>
+          <input id="statFollowingIn" type="number" value="${c.following}" class="w-full mt-1 p-2.5 rounded-xl bg-white/10 font-extrabold" />
+        </div>
+      </div>
+      <button onclick="saveEditedStats('${charId}')" class="w-full py-2.5 rounded-xl bg-[#0095f6] font-extrabold text-xs">Simpan</button>
+    </div>
+  `;
+}
+
+function saveEditedStats(charId) {
+  const c = getCharById(charId);
+  c.followers = parseInt(document.getElementById('statFollowersIn').value) || 0;
+  c.following = parseInt(document.getElementById('statFollowingIn').value) || 0;
+  saveState();
+  closeModal();
+  renderActiveApp();
+}
+
+// Stories & Highlights
+function openCreateStoryModal() {
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full max-w-sm rounded-3xl bg-[#1c1d22] text-white p-4 space-y-3 border border-white/15">
+      <div class="flex justify-between items-center">
+        <h3 class="text-sm font-extrabold">Create 24h Instagram Story</h3>
+        <button onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <img id="newStoryPreview" src="${makeSceneArt('STORY 2026', 'new story', '#ec4899', '#3b82f6', '✨')}" class="w-full h-44 object-cover rounded-2xl" />
+      <label class="block w-full py-2 rounded-xl bg-white/15 text-center text-xs font-bold cursor-pointer">
+        Upload Foto Story
+        <input type="file" accept="image/*" class="hidden" onchange="previewFileToImg(this, 'newStoryPreview')" />
+      </label>
+      <input id="storyTextOverlay" placeholder="Teks di Story..." class="w-full p-2.5 rounded-xl bg-white/10 text-xs" />
+      <div class="grid grid-cols-2 gap-2">
+        <input id="storyMusicInput" placeholder="🎵 Musik" value="Midnight Rain — Kae" class="p-2 rounded-xl bg-white/10 text-xs" />
+        <input id="storyLocInput" placeholder="📍 Lokasi" value="Jakarta" class="p-2 rounded-xl bg-white/10 text-xs" />
+      </div>
+      <button onclick="publishStory()" class="w-full py-2.5 rounded-xl bg-[#0095f6] font-extrabold text-xs">Share to Your Story</button>
+    </div>
+  `;
+}
+
+function publishStory() {
+  const me = getActiveChar();
+  appState.igStories.unshift({
+    id: 'story_' + Date.now(),
+    authorId: me.id,
+    media: document.getElementById('newStoryPreview').src,
+    textOverlay: document.getElementById('storyTextOverlay').value,
+    music: document.getElementById('storyMusicInput').value,
+    location: document.getElementById('storyLocInput').value,
+    createdAt: Date.now(),
+    viewers: appState.characters.filter(c => c.id !== me.id).slice(0, 3).map(c => c.id)
+  });
+  saveState();
+  closeModal();
+  renderActiveApp();
+}
+
+function openStoryViewer(storyId) {
+  const st = appState.igStories.find(s => s.id === storyId);
+  if (!st) return;
+  const author = getCharById(st.authorId);
+  const me = getActiveChar();
+  if (!st.viewers.includes(me.id) && me.id !== author.id) st.viewers.push(me.id);
+  saveState();
+
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full h-[88%] rounded-3xl bg-black text-white relative overflow-hidden flex flex-col justify-between p-4">
+      <div class="z-10 space-y-2">
+        <div class="w-full h-1 bg-white/30 rounded-full overflow-hidden"><div class="w-full h-full bg-white"></div></div>
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <img src="${author.avatar}" class="w-8 h-8 rounded-full object-cover" />
+            <div>
+              <div class="text-xs font-extrabold">${author.username} <span class="opacity-60 font-normal">2h</span></div>
+              <div class="text-[10px] opacity-80">🎵 ${st.music || ''} • ${st.location || ''}</div>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            ${author.id === me.id ? `<button onclick="deleteIgStory('${st.id}')" class="w-8 h-8 rounded-full bg-rose-600/80 flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-black/50 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <img src="${st.media}" class="absolute inset-0 w-full h-full object-cover" />
+      ${st.textOverlay ? `<div class="z-10 self-center bg-black/60 backdrop-blur-md px-4 py-2 rounded-2xl text-sm font-extrabold">${st.textOverlay}</div>` : ''}
+
+      <div class="z-10 space-y-2">
+        <div class="text-[11px] font-bold bg-black/50 px-3 py-1 rounded-full inline-block">
+          👁️ Seen by ${st.viewers.map(vid => '@' + getCharById(vid).username).join(', ') || '0 viewers'}
+        </div>
+        <div class="flex gap-2">
+          <input id="storyReplyInput" placeholder="Send message to ${author.username}..." class="flex-1 px-3.5 py-2 rounded-full bg-black/60 border border-white/25 text-xs focus:outline-none" />
+          <button onclick="replyToStory('${author.id}')" class="px-4 py-2 rounded-full bg-[#0095f6] text-xs font-extrabold">Send</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function replyToStory(authorId) {
+  const txt = document.getElementById('storyReplyInput').value.trim();
+  if (!txt) return;
+  openOrCreateIgDm(authorId, 'Replied to story: ' + txt);
+  closeModal();
+}
+
+function deleteIgStory(storyId) {
+  appState.igStories = appState.igStories.filter(s => s.id !== storyId);
+  saveState();
+  closeModal();
+  renderActiveApp();
+}
+
+function openCreateHighlightModal() {
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full max-w-xs rounded-3xl bg-[#1c1d22] text-white p-4 space-y-3 border border-white/15">
+      <h3 class="text-sm font-extrabold">New Story Highlight</h3>
+      <img id="hlCoverPreview" src="${makeSceneArt('HIGHLIGHT', '2026', '#6366f1', '#1e1b4b', '🤍')}" class="w-20 h-20 rounded-full object-cover mx-auto" />
+      <label class="block text-center text-xs font-bold text-sky-400 cursor-pointer">
+        Upload Sampul Sorotan
+        <input type="file" accept="image/*" class="hidden" onchange="previewFileToImg(this, 'hlCoverPreview')" />
+      </label>
+      <input id="hlTitleInput" placeholder="Nama Sorotan (cth: us ♡)" class="w-full p-2.5 rounded-xl bg-white/10 text-xs font-bold" />
+      <button onclick="saveNewHighlight()" class="w-full py-2.5 rounded-xl bg-[#0095f6] font-extrabold text-xs">Simpan Sorotan</button>
+    </div>
+  `;
+}
+
+function saveNewHighlight() {
+  const me = getActiveChar();
+  appState.igHighlights.push({
+    id: 'hl_' + Date.now(),
+    ownerId: me.id,
+    title: document.getElementById('hlTitleInput').value.trim() || 'Memories',
+    cover: document.getElementById('hlCoverPreview').src,
+    storyIds: appState.igStories.filter(s => s.authorId === me.id).map(s => s.id)
+  });
+  saveState();
+  closeModal();
+  renderActiveApp();
+}
+
+function openHighlightViewer(hlId) {
+  const hl = appState.igHighlights.find(h => h.id === hlId);
+  if (!hl) return;
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full h-[80%] rounded-3xl bg-black text-white relative overflow-hidden flex flex-col justify-between p-4">
+      <div class="z-10 flex items-center justify-between">
+        <span class="font-extrabold text-sm">${hl.title}</span>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <img src="${hl.cover}" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="z-10 text-center text-xs bg-black/60 p-2 rounded-xl">Highlight Archive — ${hl.title}</div>
+    </div>
+  `;
+}
+
+function openOrCreateIgDm(partnerId, initialMsg = null) {
+  const me = getActiveChar();
+  let dm = appState.igDMs.find(d => d.participants.includes(me.id) && d.participants.includes(partnerId));
+  if (!dm) {
+    dm = { id: 'igdm_' + Date.now(), participants: [me.id, partnerId], messages: [] };
+    appState.igDMs.unshift(dm);
+  }
+  if (initialMsg) {
+    dm.messages.push({ id: 'm_' + Date.now(), senderId: me.id, text: initialMsg, time: document.getElementById('statusTime').textContent });
+  }
+  saveState();
+  activeIgDmId = dm.id;
+  igTab = 'dm';
+  renderActiveApp();
+}
+
+function sendIgDm(dmId) {
+  const input = document.getElementById('igDmInput');
+  const txt = input.value.trim();
+  if (!txt) return;
+  const dm = appState.igDMs.find(d => d.id === dmId);
+  dm.messages.push({ id: 'm_' + Date.now(), senderId: getActiveChar().id, text: txt, time: document.getElementById('statusTime').textContent });
+  saveState();
+  renderActiveApp();
+}
+
+/* ============================================================================
+   3. PHOTOS / GALLERY + BUILT-IN CANVAS PHOTO EDITOR
+   ============================================================================ */
+let activePhotoId = null;
+
+function renderPhotosApp(container) {
+  const isDark = appState.settings.theme !== 'light';
+  const bg = isDark ? 'bg-[#111215] text-white' : 'bg-white text-black';
+
+  if (activePhotoId) {
+    const item = appState.gallery.find(g => g.id === activePhotoId);
+    container.innerHTML = `
+      <div class="flex-1 flex flex-col p-4 ${bg} overflow-y-auto no-scrollbar space-y-3">
+        <div class="flex items-center justify-between">
+          <button onclick="activePhotoId=null; renderActiveApp();" class="text-sm font-bold text-[#0a84ff]"><i class="fa-solid fa-chevron-left mr-1"></i>Library</button>
+          <span class="text-xs font-extrabold">${item.title}</span>
+          <button onclick="deleteGalleryPhoto('${item.id}')" class="text-rose-500 text-sm"><i class="fa-solid fa-trash"></i></button>
+        </div>
+
+        <div class="flex-1 flex items-center justify-center bg-black/40 rounded-2xl overflow-hidden p-2">
+          <img id="photoPreviewImg" src="${item.url}" class="max-h-64 rounded-xl object-contain transition-all" />
+        </div>
+
+        <!-- Photo Editor Controls -->
+        <div class="rounded-2xl bg-white/5 p-3 space-y-2 text-xs">
+          <div class="font-extrabold">Studio Filter & Adjustments</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label>Brightness</label><input id="edBright" type="range" min="50" max="150" value="100" oninput="applyPhotoFilterPreview()" class="w-full" /></div>
+            <div><label>Contrast</label><input id="edContrast" type="range" min="50" max="150" value="100" oninput="applyPhotoFilterPreview()" class="w-full" /></div>
+          </div>
+          <div class="flex gap-2">
+            <input id="edOverlayText" placeholder="Tambah teks aesthetic..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-black/30" />
+            <button onclick="bakePhotoEdits('${item.id}')" class="px-3 py-1.5 rounded-xl bg-[#0a84ff] text-white font-bold">Save Copy</button>
+          </div>
+        </div>
+
+        <!-- Quick Set As Actions -->
+        <div class="grid grid-cols-3 gap-2 text-[11px] font-extrabold">
+          <button onclick="appState.settings.homeWallpaper='${item.url}'; saveState(); applySystemAppearance(); showToast('Wallpaper', 'Home Wallpaper diperbarui!');" class="py-2.5 rounded-xl bg-white/10">Set Home Wall</button>
+          <button onclick="appState.settings.waWallpaper='${item.url}'; saveState(); showToast('WhatsApp', 'Chat Wallpaper diperbarui!');" class="py-2.5 rounded-xl bg-white/10">Set WA Wall</button>
+          <button onclick="getActiveChar().avatar='${item.url}'; saveState(); applySystemAppearance(); showToast('Profile', 'Foto profil diperbarui!');" class="py-2.5 rounded-xl bg-white/10">Set Avatar</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="flex-1 flex flex-col ${bg} overflow-hidden">
+      <div class="px-4 py-3 flex items-center justify-between">
+        <h1 class="text-2xl font-extrabold">Photos</h1>
+        <label class="px-3 py-1.5 rounded-full bg-[#0a84ff] text-white text-xs font-extrabold cursor-pointer">
+          + Upload Foto
+          <input type="file" accept="image/*" multiple class="hidden" onchange="uploadGalleryPhotos(this)" />
+        </label>
+      </div>
+      <div class="flex-1 overflow-y-auto px-2 pb-4 grid grid-cols-3 gap-1 no-scrollbar content-start">
+        ${appState.gallery.map(g => `
+          <img src="${g.url}" onclick="activePhotoId='${g.id}'; renderActiveApp();" class="aspect-square w-full object-cover rounded-lg cursor-pointer" />
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function uploadGalleryPhotos(input) {
+  Array.from(input.files || []).forEach(file => {
+    const r = new FileReader();
+    r.onload = (e) => {
+      appState.gallery.unshift({ id: 'gal_' + Date.now() + Math.random(), album: 'Recents', title: file.name, url: e.target.result });
+      saveState();
+      renderActiveApp();
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+function applyPhotoFilterPreview() {
+  const b = document.getElementById('edBright').value;
+  const c = document.getElementById('edContrast').value;
+  document.getElementById('photoPreviewImg').style.filter = `brightness(${b}%) contrast(${c}%)`;
+}
+
+function bakePhotoEdits(photoId) {
+  const item = appState.gallery.find(g => g.id === photoId);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width || 600;
+    canvas.height = img.height || 600;
+    const ctx = canvas.getContext('2d');
+    const b = document.getElementById('edBright').value;
+    const c = document.getElementById('edContrast').value;
+    ctx.filter = `brightness(${b}%) contrast(${c}%)`;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const txt = document.getElementById('edOverlayText').value.trim();
+    if (txt) {
+      ctx.filter = 'none';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 36px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(txt, canvas.width / 2, canvas.height - 50);
+    }
+    const newUrl = canvas.toDataURL('image/jpeg', 0.9);
+    appState.gallery.unshift({ id: 'gal_' + Date.now(), album: 'Edited', title: item.title + ' (Edit)', url: newUrl });
+    saveState();
+    activePhotoId = null;
+    renderActiveApp();
+    showToast('Photos', 'Hasil edit disimpan ke Galeri!');
+  };
+  img.src = item.url;
+}
+
+function deleteGalleryPhoto(photoId) {
+  appState.gallery = appState.gallery.filter(g => g.id !== photoId);
+  activePhotoId = null;
+  saveState();
+  renderActiveApp();
+}
+
+/* ============================================================================
+   4. CAMERA APP (REAL WEBCAM + SIMULATED AU VIEWFINDER)
+   ============================================================================ */
+let camStream = null;
+function renderCameraApp(container) {
+  container.innerHTML = `
+    <div class="flex-1 bg-black text-white flex flex-col justify-between p-4">
+      <div class="flex items-center justify-between text-sm">
+        <button onclick="stopCamStream(); closeApp();" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <span class="text-xs font-extrabold tracking-widest uppercase text-amber-400">RAW • 48MP</span>
+        <i class="fa-solid fa-bolt text-amber-400"></i>
+      </div>
+
+      <div class="relative flex-1 my-3 rounded-3xl overflow-hidden bg-zinc-900 flex items-center justify-center">
+        <video id="cameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
+        <div id="cameraFallback" class="hidden text-center p-6 space-y-2">
+          <i class="fa-solid fa-camera text-4xl text-white/40"></i>
+          <div class="text-xs font-bold text-white/70">Studio Viewfinder Ready (Tap Shutter to Capture AU Snapshot)</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-3">
+        <div class="flex gap-4 text-xs font-extrabold text-amber-400">
+          <span>0.5x</span><span class="bg-white/20 px-2 py-0.5 rounded-full">1x</span><span>2x</span><span>5x</span>
+        </div>
+        <button onclick="captureCameraSnapshot()" class="w-16 h-16 rounded-full border-4 border-white p-1 active:scale-90 transition">
+          <div class="w-full h-full rounded-full bg-white"></div>
+        </button>
+      </div>
+    </div>
+  `;
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+      .then(stream => {
+        camStream = stream;
+        const v = document.getElementById('cameraVideo');
+        if (v) v.srcObject = stream;
+      })
+      .catch(() => {
+        document.getElementById('cameraVideo')?.classList.add('hidden');
+        document.getElementById('cameraFallback')?.classList.remove('hidden');
+      });
+  }
+}
+
+function stopCamStream() {
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+}
+
+function captureCameraSnapshot() {
+  const video = document.getElementById('cameraVideo');
+  let dataUrl = makeSceneArt('CAMERA CAPTURE', new Date().toLocaleTimeString(), '#1e293b', '#0f172a', '📷');
+  if (video && video.videoWidth > 0) {
+    const c = document.createElement('canvas');
+    c.width = video.videoWidth;
+    c.height = video.videoHeight;
+    c.getContext('2d').drawImage(video, 0, 0);
+    dataUrl = c.toDataURL('image/jpeg', 0.9);
+  }
+  appState.gallery.unshift({ id: 'gal_' + Date.now(), album: 'Camera', title: 'IMG_' + Math.floor(1000+Math.random()*9000), url: dataUrl });
+  saveState();
+  showToast('Camera', 'Foto disimpan ke Photos!');
+}
+
+/* ============================================================================
+   5. BRIMO & APPLE WALLET (EDITABLE BALANCE & TRANSACTIONS FOR AU)
+   ============================================================================ */
+function renderBrimoApp(container) {
+  const b = appState.brimo;
+  container.innerHTML = `
+    <div class="flex-1 bg-[#f4f6f9] text-slate-900 flex flex-col overflow-y-auto no-scrollbar">
+      <div class="bg-gradient-to-br from-[#00529C] to-[#002f5c] text-white p-4 pb-6 rounded-b-3xl shadow-lg space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-lg font-black">BRI<span class="text-[#F37021]">mo</span></div>
+            <div class="text-[11px] opacity-80">Hai, ${b.accountName}</div>
+          </div>
+          <button onclick="openEditBrimoModal()" class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">Edit Saldo</button>
+        </div>
+
+        <div class="bg-white/12 backdrop-blur-md rounded-2xl p-4 space-y-1">
+          <div class="text-xs opacity-80">Saldo Rekening Utama • ${b.accountNumber}</div>
+          <div class="text-2xl font-black tracking-tight">${formatIDR(b.balance)}</div>
+        </div>
+      </div>
+
+      <div class="p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold">Mutasi Terakhir</h3>
+          <button onclick="openEditBrimoModal()" class="text-xs font-bold text-[#00529C]">+ Tambah Transaksi</button>
+        </div>
+        <div class="space-y-2">
+          ${b.transactions.map(tx => `
+            <div class="bg-white p-3 rounded-2xl shadow-sm flex items-center justify-between">
+              <div>
+                <div class="text-xs font-extrabold">${tx.title}</div>
+                <div class="text-[10px] text-slate-500">${tx.date}</div>
+              </div>
+              <div class="text-xs font-black ${tx.amount < 0 ? 'text-rose-600' : 'text-emerald-600'}">
+                ${tx.amount < 0 ? '-' : '+'}${formatIDR(Math.abs(tx.amount))}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openEditBrimoModal() {
+  const b = appState.brimo;
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full max-w-xs rounded-3xl bg-[#1c1d22] text-white p-4 space-y-3">
+      <h3 class="text-sm font-extrabold">Edit Data BRImo AU</h3>
+      <div class="space-y-2 text-xs">
+        <input id="brName" value="${b.accountName}" placeholder="Nama Pemilik Rekening" class="w-full p-2.5 rounded-xl bg-white/10 font-bold" />
+        <input id="brNum" value="${b.accountNumber}" placeholder="Nomor Rekening" class="w-full p-2.5 rounded-xl bg-white/10 font-bold" />
+        <input id="brBal" type="number" value="${b.balance}" placeholder="Saldo (Rp)" class="w-full p-2.5 rounded-xl bg-white/10 font-extrabold" />
+        <hr class="border-white/10" />
+        <input id="brNewTxTitle" placeholder="Transaksi baru (cth: Transfer ke Rachel)" class="w-full p-2.5 rounded-xl bg-white/10" />
+        <input id="brNewTxAmt" type="number" placeholder="Nominal (-500000 atau 1000000)" class="w-full p-2.5 rounded-xl bg-white/10" />
+      </div>
+      <button onclick="saveBrimoEdits()" class="w-full py-2.5 rounded-xl bg-[#00529C] font-extrabold text-xs">Simpan BRImo</button>
+    </div>
+  `;
+}
+
+function saveBrimoEdits() {
+  appState.brimo.accountName = document.getElementById('brName').value;
+  appState.brimo.accountNumber = document.getElementById('brNum').value;
+  appState.brimo.balance = parseInt(document.getElementById('brBal').value) || 0;
+  const txTitle = document.getElementById('brNewTxTitle').value.trim();
+  const txAmt = parseInt(document.getElementById('brNewTxAmt').value);
+  if (txTitle && !isNaN(txAmt)) {
+    appState.brimo.transactions.unshift({ id: 'tx_' + Date.now(), title: txTitle, amount: txAmt, date: 'Baru saja' });
+  }
+  saveState();
+  closeModal();
+  renderActiveApp();
+}
+
+function renderWalletApp(container) {
+  const isDark = appState.settings.theme !== 'light';
+  container.innerHTML = `
+    <div class="flex-1 p-4 space-y-4 overflow-y-auto ${isDark ? 'bg-black text-white' : 'bg-zinc-100 text-black'}">
+      <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-extrabold">Wallet</h1>
+        <button onclick="editWalletCardPrompt()" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center font-black">+</button>
+      </div>
+      ${appState.walletCards.map((c, idx) => `
+        <div onclick="editWalletCardPrompt(${idx})" class="rounded-3xl bg-gradient-to-br ${c.color} text-white p-5 shadow-xl space-y-6 cursor-pointer">
+          <div class="flex justify-between items-center">
+            <span class="font-extrabold text-sm">${c.bank}</span>
+            <i class="fa-solid fa-wifi rotate-90 opacity-70"></i>
+          </div>
+          <div class="flex justify-between items-end">
+            <span class="text-xs opacity-75">•••• ${c.last4}</span>
+            <span class="text-xl font-black">${c.balance}</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function editWalletCardPrompt(idx = 0) {
+  const card = appState.walletCards[idx] || appState.walletCards[0];
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full max-w-xs rounded-3xl bg-[#1c1d22] text-white p-4 space-y-3">
+      <h3 class="text-sm font-extrabold">Edit Kartu Wallet</h3>
+      <input id="wcBank" value="${card.bank}" class="w-full p-2.5 rounded-xl bg-white/10 text-xs font-bold" />
+      <input id="wcBal" value="${card.balance}" class="w-full p-2.5 rounded-xl bg-white/10 text-xs font-extrabold" />
+      <button onclick="appState.walletCards[${idx}].bank=document.getElementById('wcBank').value; appState.walletCards[${idx}].balance=document.getElementById('wcBal').value; saveState(); closeModal(); renderActiveApp();" class="w-full py-2.5 rounded-xl bg-[#0a84ff] text-xs font-extrabold">Simpan</button>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   6. NOTES, SETTINGS, MUSIC, PHONE, CONTACTS, MESSAGES, UTILITIES
+   ============================================================================ */
+function renderNotesApp(container) {
+  const isDark = appState.settings.theme !== 'light';
+  container.innerHTML = `
+    <div class="flex-1 flex flex-col p-4 space-y-3 overflow-y-auto ${isDark ? 'bg-[#141518] text-white' : 'bg-[#f2f2f7] text-black'}">
+      <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-extrabold text-amber-400">Notes</h1>
+        <button onclick="appState.notes.push({id:'n_'+Date.now(), folder:'AU', title:'Catatan Baru', content:'', updatedAt:'Now'}); saveState(); renderActiveApp();" class="px-3 py-1 rounded-full bg-amber-400 text-black text-xs font-extrabold">+ Note</button>
+      </div>
+      ${appState.notes.map((n, i) => `
+        <div class="rounded-2xl ${isDark ? 'bg-white/5' : 'bg-white'} p-3.5 space-y-1.5">
+          <input value="${n.title}" oninput="appState.notes[${i}].title=this.value; saveState();" class="w-full bg-transparent font-extrabold text-sm focus:outline-none" />
+          <textarea rows="4" oninput="appState.notes[${i}].content=this.value; if(${i}===0){appState.settings.homeNoteText=this.value;} saveState();" class="w-full bg-transparent text-xs leading-relaxed focus:outline-none">${n.content}</textarea>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderSettingsApp(container) {
+  const isDark = appState.settings.theme !== 'light';
+  const me = getActiveChar();
+  container.innerHTML = `
+    <div class="flex-1 flex flex-col p-4 space-y-4 overflow-y-auto no-scrollbar ${isDark ? 'bg-[#121316] text-white' : 'bg-[#f2f2f7] text-black'}">
+      <h1 class="text-2xl font-extrabold">Settings</h1>
+
+      <!-- Owner / POV Card -->
+      <div onclick="openCharacterSwitcher()" class="rounded-2xl ${isDark ? 'bg-white/5' : 'bg-white'} p-3.5 flex items-center justify-between cursor-pointer">
+        <div class="flex items-center gap-3">
+          <img src="${me.avatar}" class="w-12 h-12 rounded-full object-cover" />
+          <div>
+            <div class="text-sm font-extrabold">${me.fullName}</div>
+            <div class="text-xs opacity-60">Apple ID, AU POV & Multi-Account</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs opacity-50"></i>
+      </div>
+
+      <!-- Theme Mode (Black, Elegant Titanium Gray, White) -->
+      <div class="rounded-2xl ${isDark ? 'bg-white/5' : 'bg-white'} p-3.5 space-y-2.5 text-xs">
+        <div class="font-extrabold">Mode Warna HP</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setPhoneTheme('dark')" class="py-2 rounded-xl bg-black text-white font-bold border border-white/20">Hitam (Dark)</button>
+          <button onclick="setPhoneTheme('gray')" class="py-2 rounded-xl bg-zinc-600 text-white font-bold">Abu Elegan</button>
+          <button onclick="setPhoneTheme('light')" class="py-2 rounded-xl bg-white text-black font-bold border border-black/15">Putih (Light)</button>
+        </div>
+      </div>
+
+      <!-- Wallpaper & Status Bar Customization -->
+      <div class="rounded-2xl ${isDark ? 'bg-white/5' : 'bg-white'} p-3.5 space-y-2.5 text-xs">
+        <div class="font-extrabold">Wallpaper & Status Bar</div>
+        <label class="block w-full py-2.5 rounded-xl bg-[#0a84ff] text-white text-center font-extrabold cursor-pointer">
+          Ganti Wallpaper Beranda (Upload Foto)
+          <input type="file" accept="image/*" class="hidden" onchange="uploadHomeWallpaper(this)" />
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="opacity-70 font-bold">Jam Status Bar</label>
+            <input value="${appState.settings.customTime}" oninput="appState.settings.customTime=this.value; appState.settings.useLiveTime=false; saveState(); applySystemAppearance();" class="w-full mt-1 p-2 rounded-xl bg-black/20 font-bold" />
+          </div>
+          <div>
+            <label class="opacity-70 font-bold">Persen Baterai</label>
+            <input type="number" min="1" max="100" value="${appState.settings.batteryLevel}" oninput="appState.settings.batteryLevel=this.value; saveState(); applySystemAppearance();" class="w-full mt-1 p-2 rounded-xl bg-black/20 font-bold" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Backup / Export / Reset AU Data -->
+      <div class="rounded-2xl ${isDark ? 'bg-white/5' : 'bg-white'} p-3.5 space-y-2 text-xs">
+        <div class="font-extrabold">AU Data Storage</div>
+        <button onclick="exportAuJson()" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold">Export Backup JSON</button>
+        <button onclick="resetAllSimulatorData()" class="w-full py-2 rounded-xl bg-rose-500/20 text-rose-400 font-bold">Reset ke Data Awal</button>
+      </div>
+    </div>
+  `;
+}
+
+function uploadHomeWallpaper(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = (e) => {
+    appState.settings.homeWallpaper = e.target.result;
+    saveState();
+    applySystemAppearance();
+    showToast('Settings', 'Wallpaper Beranda berhasil diganti!');
+  };
+  r.readAsDataURL(f);
+}
+
+function exportAuJson() {
+  const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kae-iphone18-au-backup.json';
+  a.click();
+}
+
+function resetAllSimulatorData() {
+  appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  saveState();
+  applySystemAppearance();
+  renderActiveApp();
+  showToast('System', 'Data simulator dikembalikan ke awal.');
+}
+
+function renderMusicApp(container) {
+  container.innerHTML = `
+    <div class="flex-1 bg-gradient-to-b from-[#1e3a2f] to-[#121212] text-white p-5 flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-[#1DB954]">Spotify 2026</span>
+        <button onclick="closeApp()" class="text-sm"><i class="fa-solid fa-chevron-down"></i></button>
+      </div>
+      <div class="mx-auto w-56 h-56 rounded-3xl bg-gradient-to-br from-emerald-500 to-zinc-900 shadow-2xl flex items-center justify-center">
+        <i class="fa-brands fa-spotify text-7xl text-white"></i>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <div class="text-xl font-black">${TRACKS[currentTrackIdx]}</div>
+          <div class="text-xs text-white/60">Kae's Late Night AU Mix</div>
+        </div>
+        <div class="flex items-center justify-center gap-8 text-2xl">
+          <button onclick="prevTrack(); renderActiveApp();"><i class="fa-solid fa-backward-step"></i></button>
+          <button onclick="toggleGlobalMusic(); renderActiveApp();" class="w-14 h-14 rounded-full bg-[#1DB954] text-black flex items-center justify-center">
+            <i class="fa-solid ${musicPlaying ? 'fa-pause' : 'fa-play'}"></i>
+          </button>
+          <button onclick="nextTrack(); renderActiveApp();"><i class="fa-solid fa-forward-step"></i></button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPhoneApp(container) {
+  const isDark = appState.settings.theme !== 'light';
+  container.innerHTML = `
+    <div class="flex-1 flex flex-col p-4 justify-between ${isDark ? 'bg-black text-white' : 'bg-white text-black'}">
+      <div class="text-center pt-4">
+        <input id="dialerInput" readonly placeholder="Enter number" class="w-full text-center text-2xl font-extrabold bg-transparent focus:outline-none" />
+      </div>
+      <div class="grid grid-cols-3 gap-3 px-6">
+        ${['1','2','3','4','5','6','7','8','9','*','0','#'].map(k => `
+          <button onclick="document.getElementById('dialerInput').value += '${k}'" class="aspect-square rounded-full ${isDark ? 'bg-zinc-800' : 'bg-zinc-200'} text-xl font-extrabold">${k}</button>
+        `).join('')}
+      </div>
+      <div class="flex justify-center gap-6 pb-4">
+        <button onclick="startSimulatedCall('char_happiness', 'Cellular Call')" class="w-16 h-16 rounded-full bg-emerald-500 text-white text-2xl flex items-center justify-center"><i class="fa-solid fa-phone"></i></button>
+        <button onclick="document.getElementById('dialerInput').value = document.getElementById('dialerInput').value.slice(0,-1)" class="w-16 h-16 rounded-full bg-white/10 text-lg flex items-center justify-center"><i class="fa-solid fa-delete-left"></i></button>
+      </div>
+    </div>
+  `;
+}
+
+function startSimulatedCall(partnerId, callType) {
+  const p = getCharById(partnerId);
+  const modal = document.getElementById('modalLayer');
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="w-full h-[85%] rounded-3xl bg-gradient-to-b from-zinc-800 to-black text-white p-6 flex flex-col justify-between items-center">
+      <div class="text-center mt-8 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-widest text-emerald-400">${callType}</div>
+        <img src="${p.avatar}" class="w-24 h-24 rounded-full object-cover mx-auto border-2 border-white/20" />
+        <div class="text-2xl font-extrabold">${p.waName}</div>
+        <div class="text-xs text-white/60">00:14 • Calling...</div>
+      </div>
+      <button onclick="closeModal()" class="w-16 h-16 rounded-full bg-rose-600 text-white text-2xl flex items-center justify-center shadow-lg">
+        <i class="fa-solid fa-phone-slash"></i>
+      </button>
+    </div>
+  `;
+}
+
+function renderContactsApp(container) {
+  const isDark = appState.settings.theme !== 'light';
+  container.innerHTML = `
+    <div class="flex-1 p-4 space-y-3 overflow-y-auto ${isDark ? 'bg-black text-white' : 'bg-white text-black'}">
+      <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-extrabold">Contacts</h1>
+        <button onclick="openEditCharacterModal(null)" class="text-xl text-[#0a84ff] font-bold">+</button>
+      </div>
+      ${appState.characters.map(c => `
+        <div onclick="openEditCharacterModal('${c.id}')" class="flex items-center justify-between py-2 border-b border-white/10 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <img src="${c.avatar}" class="w-10 h-10 rounded-full object-cover" />
+            <div><div class="text-sm font-extrabold">${c.fullName}</div><div class="text-xs opacity-60">${c.phone}</div></div>
+          </div>
+          <span class="text-xs text-sky-400 font-bold">@${c.username}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderMessagesApp(container) {
+  const isDark = appState.settings.theme !== 'light';
+  container.innerHTML = `
+    <div class="flex-1 flex flex-col p-4 space-y-3 overflow-y-auto ${isDark ? 'bg-black text-white' : 'bg-white text-black'}">
+      <h1 class="text-2xl font-extrabold">Messages</h1>
+      <div class="flex-1 space-y-2.5 overflow-y-auto">
+        ${appState.smsMessages.map(s => `
+          <div class="p-3 rounded-2xl ${isDark ? 'bg-zinc-900' : 'bg-zinc-100'}">
+            <div class="flex justify-between text-xs font-extrabold"><span>${s.from}</span><span class="opacity-50">${s.time}</span></div>
+            <div class="text-xs mt-1">${s.text}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="flex gap-2">
+        <input id="smsNewIn" placeholder="Kirim SMS baru..." class="flex-1 px-3 py-2 rounded-full bg-white/10 text-xs" />
+        <button onclick="appState.smsMessages.push({id:'s_'+Date.now(), from:getActiveChar().fullName, text:document.getElementById('smsNewIn').value, time:'Now'}); saveState(); renderActiveApp();" class="px-4 py-2 rounded-full bg-emerald-500 text-black text-xs font-extrabold">Send</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderMapsApp(container) {
+  container.innerHTML = `
+    <div class="flex-1 bg-slate-900 text-white p-4 flex flex-col justify-between">
+      <h1 class="text-xl font-extrabold">Apple Maps 2026</h1>
+      <div class="rounded-3xl bg-slate-800 border border-white/10 p-5 text-center space-y-2">
+        <i class="fa-solid fa-location-dot text-4xl text-sky-400"></i>
+        <div class="text-sm font-extrabold">Senja Pier • South Jakarta</div>
+        <div class="text-xs text-white/60">Lokasi Karakter Kae & happiness♡ Terkini</div>
+      </div>
+      <button onclick="showToast('Maps', 'Rute navigasi aktif!')" class="w-full py-3 rounded-2xl bg-[#0a84ff] font-extrabold text-sm">Start Navigation</button>
+    </div>
+  `;
+}
+
+function renderHealthApp(container) {
+  container.innerHTML = `
+    <div class="flex-1 bg-black text-white p-4 space-y-4">
+      <h1 class="text-2xl font-extrabold">Health & Activity</h1>
+      <div class="rounded-3xl bg-zinc-900 p-4 space-y-2">
+        <div class="text-xs font-bold text-rose-400">MOVE • EXERCISE • STAND</div>
+        <div class="text-2xl font-black">640 / 700 KCAL</div>
+        <div class="text-xs text-white/60">8,942 Steps Today — Kae</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCalculatorApp(container) {
+  container.innerHTML = `
+    <div class="flex-1 bg-black text-white p-4 flex flex-col justify-end space-y-3">
+      <input id="calcDisplay" value="0" readonly class="w-full text-right text-4xl font-light bg-transparent px-2 focus:outline-none" />
+      <div class="grid grid-cols-4 gap-2.5">
+        ${['C','/','*','-','7','8','9','+','4','5','6','=','1','2','3','0'].map(b => `
+          <button onclick="pressCalcKey('${b}')" class="aspect-square rounded-full ${['+','-','*','/','='].includes(b) ? 'bg-amber-500' : 'bg-zinc-800'} text-xl font-bold">${b}</button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function pressCalcKey(k) {
+  const d = document.getElementById('calcDisplay');
+  if (k === 'C') { d.value = '0'; return; }
+  if (k === '=') {
+    try { d.value = String(Function('"use strict";return (' + d.value + ')')()); } catch (e) { d.value = 'Error'; }
+    return;
+  }
+  d.value = d.value === '0' ? k : d.value + k;
+}
+
+function renderSafariApp(container) {
+  container.innerHTML = `
+    <div class="flex-1 bg-zinc-950 text-white p-4 flex flex-col justify-between">
+      <div class="space-y-3">
+        <div class="px-3.5 py-2.5 rounded-2xl bg-zinc-900 text-xs font-bold flex items-center gap-2">
+          <i class="fa-solid fa-lock text-emerald-400"></i>
+          <span>kae-au-universe.2026</span>
+        </div>
+        <div class="rounded-2xl bg-zinc-900 p-4 space-y-2">
+          <div class="text-sm font-extrabold">Bookmarks</div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+            <button onclick="openApp('instagram')" class="p-3 rounded-xl bg-pink-600/20 text-pink-300">Instagram AU</button>
+            <button onclick="openApp('whatsapp')" class="p-3 rounded-xl bg-emerald-600/20 text-emerald-300">WhatsApp 2026</button>
+            <button onclick="openApp('brimo')" class="p-3 rounded-xl bg-blue-600/20 text-blue-300">BRImo Banking</button>
+            <button onclick="openApp('photos')" class="p-3 rounded-xl bg-amber-600/20 text-amber-300">AU Gallery</button>
+          </div>
+        </div>
+      </div>
+      <div class="text-center text-xs text-white/40">Safari iOS 2026</div>
+    </div>
+  `;
+}
+
+function renderUtilitiesApp(container) {
+  container.innerHTML = `
+    <div class="flex-1 bg-zinc-950 text-white p-4 space-y-3 overflow-y-auto">
+      <h1 class="text-xl font-extrabold">iOS 2026 Utilities</h1>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div class="p-4 rounded-2xl bg-sky-900/40 border border-sky-400/20">
+          <div class="font-extrabold text-sky-300">Weather</div>
+          <div class="text-2xl font-black mt-1">28°C</div>
+          <div class="opacity-70">Partly Cloudy • Jakarta</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-900/40 border border-amber-400/20">
+          <div class="font-extrabold text-amber-300">Clock & Alarm</div>
+          <div class="text-2xl font-black mt-1">06:30</div>
+          <div class="opacity-70">Morning AU Alarm ON</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-indigo-900/40 border border-indigo-400/20">
+          <div class="font-extrabold text-indigo-300">Files</div>
+          <div class="font-bold mt-1">14 AU Scripts</div>
+          <div class="opacity-70">iCloud Drive Synced</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-rose-900/40 border border-rose-400/20">
+          <div class="font-extrabold text-rose-300">Reminders</div>
+          <div class="font-bold mt-1">3 Tasks</div>
+          <div class="opacity-70">Update Chap 14</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   BOOT SEQUENCE
+   ============================================================================ */
+window.onload = async function () {
+  await initStorage();
+  renderHomeCalendarWidget();
+  applySystemAppearance();
+  setInterval(() => {
+    if (appState.settings.useLiveTime) applySystemAppearance();
+  }, 15000);
+};
+</script>
+</body>
+</html>
